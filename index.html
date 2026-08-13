@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>بيننا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ✏️  دليل التعديل السريع (Quick Edit Guide) — كله متعلّم بـ EDIT
+   دوّري على "EDIT:" في ملف الـ JS تحت عشان تغيّري:
+   - نصوص الفصل الأول (قصة إزاي اتعرفتوا)
+   - أسئلة واختيارات الفصل التاني والتالت
+   - جملة لغز الكلمات (Chapter puzzle)
+   - أسئلة الاختبار في الفصل الرابع
+   - الرسالة الأخيرة في النهاية
+   ========================================================= */
+
+:root{
+  --bg-deep:#150a26;
+  --bg-mid:#241241;
+  --bg-mid2:#331a52;
+  --rose:#ff7fa6;
+  --rose-soft:#ffb3cb;
+  --gold:#e8c27d;
+  --text:#f6efff;
+  --text-muted:#bcaadb;
+  --glass:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.12);
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 10%, #3a1f5c 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, #4a1740 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-mid2) 100%);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(8,4,16,0.55) 100%);
+}
+
+h1,h2,h3,.display{font-family:'Aref Ruqaa', serif;}
+
+/* ---------- ambient stars/hearts ---------- */
+#ambient{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.spark{
+  position:absolute; bottom:-10px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  animation:float-up linear infinite;
+  opacity:0.7;
+}
+@keyframes float-up{
+  0%{transform:translateY(0) translateX(0) scale(1); opacity:0;}
+  10%{opacity:0.8;}
+  90%{opacity:0.5;}
+  100%{transform:translateY(-110vh) translateX(20px) scale(0.6); opacity:0;}
+}
+
+.wrap{position:relative; z-index:2; max-width:600px; margin:0 auto; padding:32px 22px 64px; min-height:100vh; display:flex; flex-direction:column;}
+
+/* ---------- screens ---------- */
+.screen{
+  display:none;
+  flex:1;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:screen-in 0.7s ease both;
+}
+.screen.active{display:flex;}
+@keyframes screen-in{
+  from{opacity:0; transform:translateY(16px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.eyebrow{
+  font-size:12px; letter-spacing:3px; color:var(--gold);
+  margin-bottom:12px; opacity:0.85; text-transform:uppercase;
+}
+.title{font-size:clamp(28px, 7vw, 38px); margin:0 0 8px; color:var(--rose-soft); text-shadow:0 0 28px rgba(255,127,166,0.4); position:relative; padding-bottom:16px; line-height:1.3;}
+.title::after{
+  content:'';
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:70px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.title::before{
+  content:'✦';
+  display:block; font-size:12px; color:var(--gold); opacity:0.7; margin-bottom:10px;
+}
+.subtitle{color:var(--text-muted); font-size:clamp(14px, 3.6vw, 16px); margin-bottom:28px; line-height:2;}
+
+/* buttons */
+.btn{
+  font-family:'Tajawal',sans-serif;
+  font-weight:700;
+  font-size:16px;
+  padding:15px 36px;
+  border-radius:999px;
+  border:1px solid rgba(255,179,203,0.35);
+  background:linear-gradient(135deg, rgba(255,127,166,0.3), rgba(232,194,125,0.18));
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  backdrop-filter:blur(6px);
+  margin-top:8px;
+  position:relative;
+  overflow:hidden;
+  letter-spacing:0.3px;
+}
+.btn::before{
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 45%, transparent 60%);
+  transform:translateX(-120%);
+  transition:transform .6s ease;
+}
+.btn:hover::before{transform:translateX(120%);}
+.btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,127,166,0.25);}
+.btn:active{transform:translateY(0px) scale(0.98);}
+.btn.ghost{background:transparent; border-color:var(--glass-border); color:var(--text-muted);}
+.btn.small{padding:10px 22px; font-size:14px;}
+.btn:disabled{opacity:0.35; cursor:not-allowed; transform:none; box-shadow:none;}
+
+/* heart signature */
+.heart-mark{width:120px; height:120px; margin:0 auto 22px; position:relative;}
+.heart-mark::before{
+  content:'';
+  position:absolute; inset:-18px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,127,166,0.28), transparent 70%);
+  animation:glow-pulse 2.4s ease-in-out infinite;
+}
+@keyframes glow-pulse{
+  0%,100%{opacity:0.5; transform:scale(0.94);}
+  50%{opacity:1; transform:scale(1.06);}
+}
+.heart-mark svg{width:100%; height:100%; filter:drop-shadow(0 0 18px rgba(255,127,166,0.55)); position:relative; z-index:1;}
+.heart-mark .pulse{animation:heartbeat 1.8s ease-in-out infinite;}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  15%{transform:scale(1.12);}
+  30%{transform:scale(0.98);}
+  45%{transform:scale(1.08);}
+}
+
+/* story lines chapter 1 */
+.story-line{
+  font-size:19px; line-height:2.1; color:var(--text);
+  opacity:0; transform:translateY(10px);
+  transition:opacity .6s ease, transform .6s ease;
+  max-width:520px; margin:0 auto 14px;
+}
+.story-line.show{opacity:1; transform:translateY(0);}
+.story-box{min-height:220px; display:flex; flex-direction:column; justify-content:center; margin-bottom:18px;}
+
+/* chapter card / question */
+.card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:22px;
+  padding:28px 24px;
+  width:100%;
+  backdrop-filter:blur(10px);
+  margin-bottom:18px;
+  position:relative;
+  box-shadow:0 22px 55px rgba(10,4,22,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.card::before{
+  content:'';
+  position:absolute; top:0; left:16px; right:16px; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,127,166,0.5), var(--gold), rgba(255,127,166,0.5), transparent);
+}
+.q-text{font-size:19px; margin:0 0 20px; line-height:1.8; color:var(--rose-soft);}
+.options{display:flex; flex-direction:column; gap:10px;}
+.option-btn{
+  font-family:'Tajawal',sans-serif;
+  text-align:right;
+  font-size:15.5px;
+  padding:13px 16px;
+  border-radius:14px;
+  border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.04);
+  color:var(--text);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.option-btn:hover{background:rgba(255,127,166,0.14); border-color:var(--rose);}
+.option-btn.chosen{background:rgba(255,127,166,0.28); border-color:var(--rose);}
+.option-btn:disabled{cursor:default;}
+
+.reveal{
+  margin-top:16px; padding:16px; border-radius:14px;
+  background:rgba(232,194,125,0.1); border:1px dashed rgba(232,194,125,0.4);
+  font-size:15.5px; line-height:1.9; color:var(--gold);
+  opacity:0; transform:translateY(6px); transition:all .5s ease;
+}
+.reveal.show{opacity:1; transform:translateY(0);}
+
+.progress-dots{display:flex; gap:6px; margin-bottom:18px;}
+.progress-dots span{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.18); transition:background .3s ease, box-shadow .3s ease;}
+.progress-dots span.on{background:var(--rose); box-shadow:0 0 8px rgba(255,127,166,0.7);}
+
+/* closeness meter (heart fill) */
+.meter-wrap{display:flex; flex-direction:column; align-items:center; margin:8px 0 4px;}
+.meter-heart{width:70px; height:70px; position:relative;}
+.meter-heart svg{width:100%; height:100%;}
+.meter-label{font-size:13px; color:var(--text-muted); margin-top:6px; letter-spacing:0.5px;}
+
+/* mini game: heart catch */
+.game-area{
+  position:relative; width:100%; height:340px;
+  border-radius:22px; border:1px solid var(--glass-border);
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04), rgba(0,0,0,0.15));
+  overflow:hidden; margin-bottom:16px;
+}
+.chase-heart{
+  position:absolute; width:46px; height:46px; cursor:pointer;
+  transition:top .35s cubic-bezier(.4,0,.2,1), left .35s cubic-bezier(.4,0,.2,1);
+  filter:drop-shadow(0 0 10px rgba(255,127,166,0.6));
+  user-select:none;
+}
+.chase-heart svg{width:100%; height:100%;}
+.catch-counter{display:flex; gap:8px; justify-content:center; margin-bottom:14px;}
+.catch-counter .pip{
+  width:14px; height:14px; border-radius:50%;
+  border:1.5px solid var(--rose); opacity:0.35;
+}
+.catch-counter .pip.filled{opacity:1; background:var(--rose); box-shadow:0 0 10px rgba(255,127,166,0.7);}
+.pop{animation:pop .4s ease;}
+@keyframes pop{0%{transform:scale(1);} 40%{transform:scale(1.5);} 100%{transform:scale(1);}}
+
+/* mini game: word puzzle */
+.puzzle-slots{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; min-height:54px;}
+.slot{
+  min-width:74px; height:46px; border-radius:12px;
+  border:1.5px dashed rgba(255,255,255,0.25);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; color:var(--text-muted);
+  transition:border-color .2s ease, background .2s ease;
+}
+.slot.filled{border-style:solid; border-color:var(--rose); background:rgba(255,127,166,0.14); color:var(--text);}
+.slot.over{border-color:var(--gold); background:rgba(232,194,125,0.14);}
+.chips{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;}
+.chip{
+  padding:12px 18px; border-radius:12px; font-size:15px; font-weight:700;
+  background:linear-gradient(135deg, rgba(255,127,166,0.25), rgba(232,194,125,0.15));
+  border:1px solid var(--glass-border); cursor:grab; touch-action:none;
+  user-select:none;
+}
+.chip.placed{opacity:0.25; pointer-events:none;}
+.chip.dragging{opacity:0.9; position:fixed; z-index:50; pointer-events:none; box-shadow:0 12px 30px rgba(0,0,0,0.4);}
+.shake{animation:shake .45s ease;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-6px);}
+  80%{transform:translateX(6px);}
+}
+
+/* ending */
+.ending-heart{width:150px; height:150px; margin:0 auto 26px; position:relative; filter:drop-shadow(0 0 22px rgba(255,127,166,0.5));}
+.ending-heart::before{
+  content:'';
+  position:absolute; inset:-20px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,127,166,0.25), transparent 70%);
+  animation:glow-pulse 2.4s ease-in-out infinite;
+  z-index:-1;
+}
+.ending-text{font-size:17px; line-height:2.1; color:var(--text-muted); max-width:480px; margin-bottom:8px; opacity:0; transform:translateY(8px); transition:all .8s ease;}
+.ending-text.show{opacity:1; transform:translateY(0);}
+.final-msg{
+  background:linear-gradient(160deg, rgba(255,127,166,0.08), rgba(255,255,255,0.05));
+  border:1px solid rgba(255,127,166,0.35); border-radius:22px;
+  padding:30px 24px; font-size:17px; line-height:2.15; text-align:right;
+  max-width:520px; margin-top:18px; display:none;
+  white-space:pre-line;
+  box-shadow:0 25px 60px rgba(10,4,22,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+  position:relative;
+}
+.final-msg::before{
+  content:'❝';
+  position:absolute; top:-18px; right:24px;
+  font-size:34px; color:var(--gold); opacity:0.8;
+  font-family:'Aref Ruqaa', serif;
+  background:var(--bg-mid); padding:0 8px; border-radius:50%;
+}
+.final-msg.show{display:block; animation:screen-in .8s ease both;}
+.final-msg .sign{margin-top:14px; color:var(--rose-soft); font-family:'Aref Ruqaa',serif; font-size:20px;}
+
+.top-label{font-size:12px; color:var(--text-muted); letter-spacing:2px; margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<div id="ambient"></div>
+
+<div class="wrap">
+
+  <!-- ============ SCREEN 0: INTRO ============ -->
+  <section class="screen active" id="screen-intro">
+    <div class="heart-mark">
+      <svg viewBox="0 0 100 100" class="pulse">
+        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
+          fill="none" stroke="#ff7fa6" stroke-width="1.4" opacity="0.9"/>
+        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
+          fill="url(#g1)" opacity="0.35"/>
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#ffb3cb"/>
+            <stop offset="100%" stop-color="#ff7fa6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="eyebrow">بيننا</div>
+    <h1 class="title">اللعبة دي معمولة لشخص واحد بس...</h1>
+    <p class="subtitle">إنتي عارفة مين ❤️</p>
+    <button class="btn" onclick="App.go('screen-ch1')">ابدئي</button>
+  </section>
+
+  <!-- ============ CHAPTER 1: البداية ============ -->
+  <section class="screen" id="screen-ch1">
+    <div class="top-label">الفصل الأول</div>
+    <h2 class="title" style="font-size:26px;">البداية 🌙</h2>
+    <div class="story-box" id="story-box"></div>
+    <button class="btn" id="story-next-btn" onclick="Story.next()">التالي</button>
+  </section>
+
+  <!-- ============ MINI GAME 1: دوري على القلب ============ -->
+  <section class="screen" id="screen-game-heart">
+    <div class="top-label">قبل ما نكمل...</div>
+    <h2 class="title" style="font-size:24px;">دوري على القلب ❤️</h2>
+    <p class="subtitle">امسكيه ٣ مرات قبل ما يهرب عشان تفتحي اللي بعده</p>
+    <div class="catch-counter" id="catch-counter">
+      <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+    </div>
+    <div class="game-area" id="game-area">
+      <div class="chase-heart" id="chase-heart">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z" fill="#ff7fa6"/>
+        </svg>
+      </div>
+    </div>
+    <button class="btn" id="heart-continue-btn" style="display:none" onclick="App.go('screen-ch2')">فتحتي الفصل الجاي ✨</button>
+  </section>
+
+  <!-- ============ CHAPTER 2 ============ -->
+  <section class="screen" id="screen-ch2">
+    <div class="top-label">الفصل الثاني</div>
+    <h2 class="title" style="font-size:26px;">حاجات يمكن متعرفيهاش 💭</h2>
+    <div class="progress-dots" id="ch2-dots"></div>
+    <div class="card" id="ch2-card"></div>
+  </section>
+
+  <!-- ============ CHAPTER 3 ============ -->
+  <section class="screen" id="screen-ch3">
+    <div class="top-label">الفصل الثالث</div>
+    <h2 class="title" style="font-size:26px;">اختاري ❤️</h2>
+    <div class="progress-dots" id="ch3-dots"></div>
+    <div class="card" id="ch3-card"></div>
+  </section>
+
+  <!-- ============ MINI GAME 2: لغز الكلمات ============ -->
+  <section class="screen" id="screen-game-puzzle">
+    <div class="top-label">فاكرة الجملة دي؟</div>
+    <h2 class="title" style="font-size:24px;">رتبي الجملة 🧩</h2>
+    <p class="subtitle">اسحبي الكلمات لمكانها الصح</p>
+    <div class="puzzle-slots" id="puzzle-slots"></div>
+    <div class="chips" id="puzzle-chips"></div>
+    <button class="btn small ghost" onclick="Puzzle.reset()">إعادة المحاولة</button>
+    <button class="btn" id="puzzle-continue-btn" style="display:none" onclick="App.go('screen-ch4')">تمام، كملي ✨</button>
+  </section>
+
+  <!-- ============ CHAPTER 4 ============ -->
+  <section class="screen" id="screen-ch4">
+    <div class="top-label">الفصل الرابع</div>
+    <h2 class="title" style="font-size:26px;">اختبار بسيط 🫶</h2>
+    <div class="meter-wrap">
+      <div class="meter-heart">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <clipPath id="heartClip">
+              <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <rect id="meter-fill" x="0" y="100" width="100" height="0" fill="#ff7fa6" clip-path="url(#heartClip)"/>
+        </svg>
+      </div>
+      <div class="meter-label" id="meter-label">نسبة القرب: 0%</div>
+    </div>
+    <div class="progress-dots" id="ch4-dots"></div>
+    <div class="card" id="ch4-card"></div>
+  </section>
+
+  <!-- ============ CHAPTER 5: لو كنت أنا؟ ============ -->
+  <section class="screen" id="screen-ch5">
+    <div class="top-label">الفصل الخامس</div>
+    <h2 class="title" style="font-size:26px;">لو كنت أنا؟ 🎭</h2>
+    <p class="subtitle">جاوبي زي ما تتخيلي هو هيقول، وبعدين شوفي الحقيقة</p>
+    <div class="progress-dots" id="ch5-dots"></div>
+    <div class="card" id="ch5-card"></div>
+  </section>
+
+  <!-- ============ ENDING ============ -->
+  <section class="screen" id="screen-ending">
+    <div class="ending-heart">
+      <svg viewBox="0 0 100 100" class="pulse">
+        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
+          fill="none" stroke="#ff7fa6" stroke-width="1.2" opacity="0.9"/>
+      </svg>
+    </div>
+    <p class="ending-text" id="end-line1">مفيش صورة لينا أحطها هنا...</p>
+    <p class="ending-text" id="end-line2">بس يمكن أحلى حاجة في قصتنا إن لسه قدامنا وقت نعمل الذكريات اللي هنحط صورها بعدين. ❤️</p>
+    <button class="btn" id="open-final-btn" onclick="Ending.openFinal()">افتحي آخر حاجة</button>
+    <div class="final-msg" id="final-msg"></div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   ✏️ EDIT ZONE — كل المحتوى الشخصي هنا، غيّريه براحتك
+   ========================================================= */
+const CONTENT = {
+  name: "روان",
+
+  // ---- Chapter 1: قصة إزاي بدأتوا تتعرفوا (كل جملة تظهر لوحدها) ----
+  // EDIT: اكتبي القصة الحقيقية هنا، جملة قصيرة في كل سطر
+  storyLines: [
+    "كل حكاية ليها لحظة أول...",
+    "ولحظتنا كانت بسيطة أوي، من غير ما حد يحسب لها حساب.",
+    "كلمة، ورد فعل، وضحكة مكملتش نفسها.",
+    "ومن ساعتها، بقى فيه حد بفكر فيه أكتر من العادي.",
+    "وده أنا بقالي زمن مقولتهولكيش كده صريح: إنتي الحد ده."
+  ],
+
+  // ---- Chapter 2: أسئلة تكشف مشاعر حقيقية ----
+  // EDIT: غيّري السؤال، الاختيارات، والرد اللي بيتكشف بعد كل اختيار
+  ch2: [
+    {
+      q: "إمتى بدأتِ تاخدي مساحة مختلفة عندي؟",
+      options: ["من أول رسالة", "من غير ما أحس", "من لحظة معينة لسه فاكرها"],
+      reveal: "الصراحة؟ مش فاكر لحظة واحدة بالظبط... كل يوم كنتي بتاخدي مساحة أكبر شوية، من غير ما أحس."
+    },
+    {
+      q: "إيه أكتر حاجة بتخليني أضحك من قلبي؟",
+      options: ["لما تتكلمي بجدية وتضحكيني بغلط", "تعليقاتك الغريبة", "لما تحاولي تزعليني وتفشلي"],
+      reveal: "بجد؟ ضحكتك هي اللي بتخليني أضحك الأول، قبل أي كلام."
+    },
+    {
+      q: "إيه اللي بحسه لما اسمك يظهر عالشاشة؟",
+      options: ["فرحة بسيطة", "طمأنينة", "الاتنين مع بعض"],
+      reveal: "حاجة بين الفرحة والراحة... زي حد بيقولك 'محتاج مكانك ده'."
+    }
+  ],
+
+  // ---- Chapter 3: مواقف واختيارات ----
+  // EDIT: غيّري السيناريو والاختيارات والرد
+  ch3: [
+    {
+      q: "لو أنا زعلان ومش عايز أتكلم، هتعملي إيه؟",
+      options: ["هستناكي من غير ما أضغط عليك", "هبعتلك رسالة بسيطة إني موجودة", "هسيبك شوية وبعدين أرجعلك"],
+      reveal: "أي حاجة فيهم بتفرق معايا، لأنها بتقولي إنك فاهماني حتى لما أنا مش قادر أقول."
+    },
+    {
+      q: "لو حصل خلاف بسيط بينا، أول حاجة هتعمليها إيه؟",
+      options: ["أهدى وبعدين أتكلم", "أقولك اللي حاسة بيه على طول", "أسكت شوية عشان مانقولش حاجة نندم عليها"],
+      reveal: "المهم إنك مش بتسيبي الموضوع يكبر... وده حاجة بقدرها فيكي."
+    }
+  ],
+
+  // ---- Chapter 5: "لو كنت أنا؟" — هي بتتخيل هو هيقول إيه، وبعدين بتتكشف الحقيقة ----
+  // EDIT: غيّري السؤال، اختيارات التخمين، وتحت "reveal" اكتبي الحقيقة الفعلية
+  // "correctGuess" اختياري: لو حطيتيه، لازم يطابق نص واحد من الـ options بالظبط،
+  // وهيظهر تعليق بسيط لو خمّنت صح أو لأ. سيبيه فاضي "" لو مش عايزة الميزة دي.
+  ch5: [
+    {
+      q: "لو كنت أنا، هتقولي إيه أكتر حاجة بتخوفني منها في علاقتنا؟",
+      options: ["إني أضيّعك", "إننا نبعد عن بعض بدري", "إني ماقدرش أدّيك اللي تستاهليه"],
+      correctGuess: "إني أضيّعك",
+      reveal: "الحقيقة إن اللي بيخوفني أكتر إني أضيّعك من غير ما أحس... مش خوف من الفراق نفسه، خوف إني أهمل حاجة غالية من غير قصد."
+    },
+    {
+      q: "لو كنت أنا، هتقولي إيه أكتر لحظة حسيت فيها إنك مهمة أوي؟",
+      options: ["لما كنتِ جنبي في وقت صعب", "أول مرة اتكلمنا فيها لساعات", "لما قولتِ حاجة خلتني أشوف نفسي مختلف"],
+      correctGuess: "لما كنتِ جنبي في وقت صعب",
+      reveal: "أكتر لحظة كانت لما كنتِ جنبي في وقت صعب، من غير ما أطلب... ده حسّسني إن فيه حد واقف معايا بجد."
+    }
+  ],
+
+  // ---- Puzzle: جملة قالها/قالتها قبل كده (4 كلمات بالترتيب الصح) ----
+  // EDIT: غيّري الجملة دي لجملة حقيقية بينكم، لازم تكون 4 كلمات بالظبط
+  puzzleWords: ["إنتي", "أحلى", "حاجة", "حصلتلي"],
+
+  // ---- Chapter 4: اختبار عن العلاقة ----
+  // EDIT: كل سؤال له اختيارات، والـ correct هو نص الاختيار الصح (لازم يطابق واحد من options بالظبط)
+  ch4: [
+    {
+      q: "إيه اللون المفضل عندي؟",
+      options: ["أزرق", "أسود", "بينك"],
+      correct: "أسود"
+    },
+    {
+      q: "إيه أكل بحبه أوي؟",
+      options: ["مكرونة", "كشري", "بيتزا"],
+      correct: "بيتزا"
+    },
+    {
+      q: "إيه أكتر حاجة بتوتّرني منها؟",
+      options: ["الامتحانات", "المواعيد", "القرارات الكبيرة"],
+      correct: "القرارات الكبيرة"
+    }
+  ],
+
+  // ---- Ending: الرسالة الأخيرة، أطول جزء في اللعبة ----
+  // EDIT: دي أهم حتة، اكتبيها بصوتك انتي براحتك، من غير حدود
+  finalMessage: `يا روان...
+
+وصلتي لآخر حاجة في اللعبة، بس الحقيقة إن اللي جوايا ليكي مالوش آخر خالص.
+
+عايز أقولك إني بحبك... مش بحب عادي، بحب بيكبر كل يوم من غير ما آخد باله إمتى بدأ يكبر بالظبط. بحبك في ضحكتك اللي بتنسيني كل تعب يوم كامل، وفي صوتك لما بتتكلمي عادي وأنا بس بحب أسمعه. بحبك في التفاصيل الصغيرة اللي إنتي نفسك يمكن مش واخدة بالك بيها، وفي كل مرة بتحسي إنك عادية وإنتي في الحقيقة أجمل حاجة شايفها.
+
+إنتي مش مجرد حد دخل حياتي، إنتي بقيتي المكان اللي بريح فيه، والفكرة اللي بترجعلها لما الدنيا تتعب. مع إنتي، أبسط الكلام بيبقى له معنى، وأهدى لحظة بتبقى من أحلى اللحظات، لمجرد إنك موجودة فيها.
+
+بحبك في الأيام اللي بنضحك فيها لحد ما نوجع، وفي الأيام اللي بنسكت فيها وبرضه بحس إنك جنبي. بحبك لما بتزعلي وبتحاولي تخبي ده، ولما بتفرحي بحاجة بسيطة زي طفلة صغيرة. كل وش من وشوشك بحبه، وكل حال بتيجي عليكي بحبه معاكي.
+
+مش هقولك حبي ده هيفضل لحد إمتى، لأني مش بحسبه بالوقت، بحسبه بيكي. طول ما إنتي موجودة، حبي هيفضل موجود، وأكيد هيكبر أكتر.
+
+يا أغلى حاجة عندي، يا روان، إنتي عشقي، وإنتي اختياري، النهارده وبكرة وكل يوم جاي.
+
+بحبك أوي أوي أوي، وهفضل ماشي معاكي لحد ما تتعبي مني. ❤️`
+};
+
+/* =========================================================
+   منطق اللعبة — مفيش داعي تعدّلي تحت هنا
+   ========================================================= */
+const App = {
+  go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(id==='screen-ch1') Story.start();
+    if(id==='screen-game-heart') HeartGame.start();
+    if(id==='screen-ch2') Ch2.render();
+    if(id==='screen-ch3') Ch3.render();
+    if(id==='screen-game-puzzle') Puzzle.init();
+    if(id==='screen-ch4') Ch4.render();
+    if(id==='screen-ch5') Ch5.render();
+    if(id==='screen-ending') Ending.start();
+  }
+};
+
+/* ---------- ambient particles ---------- */
+(function ambient(){
+  const box = document.getElementById('ambient');
+  const n = 26;
+  for(let i=0;i<n;i++){
+    const s = document.createElement('div');
+    s.className='spark';
+    const size = 2 + Math.random()*3;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'vw';
+    s.style.animationDuration = (10+Math.random()*14)+'s';
+    s.style.animationDelay = (Math.random()*14)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- Chapter 1 story ---------- */
+const Story = {
+  idx:0,
+  start(){
+    this.idx = 0;
+    const box = document.getElementById('story-box');
+    box.innerHTML='';
+    CONTENT.storyLines.forEach(()=>{});
+    this.showNext(true);
+  },
+  showNext(first){
+    const box = document.getElementById('story-box');
+    if(!first){
+      // keep previous line visible, fade to muted
+    }
+    if(this.idx >= CONTENT.storyLines.length){
+      document.getElementById('story-next-btn').textContent = 'كمّلي 🌙';
+      document.getElementById('story-next-btn').onclick = ()=>App.go('screen-game-heart');
+      return;
+    }
+    const p = document.createElement('p');
+    p.className='story-line';
+    p.textContent = CONTENT.storyLines[this.idx];
+    box.appendChild(p);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('show')));
+    this.idx++;
+    if(this.idx >= CONTENT.storyLines.length){
+      document.getElementById('story-next-btn').textContent = 'كمّلي 🌙';
+    }
+  },
+  next(){
+    this.showNext(false);
+  }
+};
+
+/* ---------- Mini game 1: heart catch ---------- */
+const HeartGame = {
+  caught:0,
+  moveTimer:null,
+  start(){
+    this.caught = 0;
+    document.querySelectorAll('#catch-counter .pip').forEach(p=>p.classList.remove('filled'));
+    document.getElementById('heart-continue-btn').style.display='none';
+    const heart = document.getElementById('chase-heart');
+    heart.onclick = (e)=>{ e.stopPropagation(); this.catchHeart(); };
+    heart.ontouchstart = (e)=>{ e.preventDefault(); this.catchHeart(); };
+    this.reposition();
+    clearInterval(this.moveTimer);
+    this.moveTimer = setInterval(()=>this.reposition(), 1400);
+    // dodge on hover (desktop only)
+    heart.onmouseenter = ()=>{ if(this.caught<3) this.reposition(); };
+  },
+  reposition(){
+    const area = document.getElementById('game-area');
+    const heart = document.getElementById('chase-heart');
+    const w = area.clientWidth - 46;
+    const h = area.clientHeight - 46;
+    const top = Math.max(6, Math.random()*h);
+    const left = Math.max(6, Math.random()*w);
+    heart.style.top = top+'px';
+    heart.style.left = left+'px';
+  },
+  catchHeart(){
+    if(this.caught>=3) return;
+    const heart = document.getElementById('chase-heart');
+    heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
+    this.caught++;
+    const pips = document.querySelectorAll('#catch-counter .pip');
+    pips[this.caught-1].classList.add('filled');
+    if(this.caught>=3){
+      clearInterval(this.moveTimer);
+      heart.style.display='none';
+      document.getElementById('heart-continue-btn').style.display='inline-block';
+    } else {
+      this.reposition();
+    }
+  }
+};
+
+/* ---------- Chapter 2 ---------- */
+const Ch2 = {
+  idx:0,
+  render(){
+    this.idx = 0;
+    this.renderDots();
+    this.renderQ();
+  },
+  renderDots(){
+    const dots = document.getElementById('ch2-dots');
+    dots.innerHTML='';
+    CONTENT.ch2.forEach((_,i)=>{
+      const s = document.createElement('span');
+      if(i<=this.idx) s.classList.add('on');
+      dots.appendChild(s);
+    });
+  },
+  renderQ(){
+    const card = document.getElementById('ch2-card');
+    const item = CONTENT.ch2[this.idx];
+    card.innerHTML = '';
+    const q = document.createElement('p');
+    q.className='q-text';
+    q.textContent = item.q;
+    card.appendChild(q);
+    const opts = document.createElement('div');
+    opts.className='options';
+    item.options.forEach(optText=>{
+      const b = document.createElement('button');
+      b.className='option-btn';
+      b.textContent = optText;
+      b.onclick = ()=>this.choose(b, opts, item);
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    const reveal = document.createElement('div');
+    reveal.className='reveal';
+    reveal.id='ch2-reveal';
+    reveal.textContent = item.reveal;
+    card.appendChild(reveal);
+    const nextBtn = document.createElement('button');
+    nextBtn.className='btn small';
+    nextBtn.style.marginTop='16px';
+    nextBtn.style.display='none';
+    nextBtn.id='ch2-next';
+    nextBtn.textContent = (this.idx < CONTENT.ch2.length-1) ? 'التالي' : 'كملي للفصل التالت';
+    nextBtn.onclick = ()=>this.advance();
+    card.appendChild(nextBtn);
+  },
+  choose(btn, opts, item){
+    Array.from(opts.children).forEach(o=>{o.disabled=true;});
+    btn.classList.add('chosen');
+    setTimeout(()=>{
+      document.getElementById('ch2-reveal').classList.add('show');
+      document.getElementById('ch2-next').style.display='inline-block';
+    }, 250);
+  },
+  advance(){
+    if(this.idx < CONTENT.ch2.length-1){
+      this.idx++;
+      this.renderDots();
+      this.renderQ();
+    } else {
+      App.go('screen-ch3');
+    }
+  }
+};
+
+/* ---------- Chapter 3 ---------- */
+const Ch3 = {
+  idx:0,
+  render(){
+    this.idx = 0;
+    this.renderDots();
+    this.renderQ();
+  },
+  renderDots(){
+    const dots = document.getElementById('ch3-dots');
+    dots.innerHTML='';
+    CONTENT.ch3.forEach((_,i)=>{
+      const s = document.createElement('span');
+      if(i<=this.idx) s.classList.add('on');
+      dots.appendChild(s);
+    });
+  },
+  renderQ(){
+    const card = document.getElementById('ch3-card');
+    const item = CONTENT.ch3[this.idx];
+    card.innerHTML = '';
+    const q = document.createElement('p');
+    q.className='q-text';
+    q.textContent = item.q;
+    card.appendChild(q);
+    const opts = document.createElement('div');
+    opts.className='options';
+    item.options.forEach(optText=>{
+      const b = document.createElement('button');
+      b.className='option-btn';
+      b.textContent = optText;
+      b.onclick = ()=>this.choose(b, opts);
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    const reveal = document.createElement('div');
+    reveal.className='reveal';
+    reveal.id='ch3-reveal';
+    reveal.textContent = item.reveal;
+    card.appendChild(reveal);
+    const nextBtn = document.createElement('button');
+    nextBtn.className='btn small';
+    nextBtn.style.marginTop='16px';
+    nextBtn.style.display='none';
+    nextBtn.id='ch3-next';
+    nextBtn.textContent = (this.idx < CONTENT.ch3.length-1) ? 'التالي' : 'كملي';
+    nextBtn.onclick = ()=>this.advance();
+    card.appendChild(nextBtn);
+  },
+  choose(btn, opts){
+    Array.from(opts.children).forEach(o=>{o.disabled=true;});
+    btn.classList.add('chosen');
+    setTimeout(()=>{
+      document.getElementById('ch3-reveal').classList.add('show');
+      document.getElementById('ch3-next').style.display='inline-block';
+    }, 250);
+  },
+  advance(){
+    if(this.idx < CONTENT.ch3.length-1){
+      this.idx++;
+      this.renderDots();
+      this.renderQ();
+    } else {
+      App.go('screen-game-puzzle');
+    }
+  }
+};
+
+/* ---------- Mini game 2: word puzzle (pointer-based drag & drop) ---------- */
+const Puzzle = {
+  order:[], // current chip id order in slots (null if empty)
+  dragEl:null,
+  init(){
+    this.buildFromWords(CONTENT.puzzleWords);
+  },
+  buildFromWords(words){
+    const slotsBox = document.getElementById('puzzle-slots');
+    const chipsBox = document.getElementById('puzzle-chips');
+    slotsBox.innerHTML=''; chipsBox.innerHTML='';
+    document.getElementById('puzzle-continue-btn').style.display='none';
+    this.order = new Array(words.length).fill(null);
+
+    words.forEach((_, i)=>{
+      const slot = document.createElement('div');
+      slot.className='slot';
+      slot.dataset.index = i;
+      slotsBox.appendChild(slot);
+    });
+
+    const shuffled = words.map((w,i)=>({w,i})).sort(()=>Math.random()-0.5);
+    shuffled.forEach(item=>{
+      const chip = document.createElement('div');
+      chip.className='chip';
+      chip.textContent = item.w;
+      chip.dataset.word = item.w;
+      chip.dataset.correctIndex = item.i;
+      this.makeDraggable(chip);
+      chipsBox.appendChild(chip);
+    });
+  },
+  makeDraggable(chip){
+    const start = (clientX, clientY)=>{
+      if(chip.classList.contains('placed')) return;
+      const rect = chip.getBoundingClientRect();
+      const offsetX = clientX - rect.left;
+      const offsetY = clientY - rect.top;
+      const clone = chip.cloneNode(true);
+      clone.classList.add('dragging');
+      clone.style.width = rect.width+'px';
+      document.body.appendChild(clone);
+      const moveClone = (x,y)=>{
+        clone.style.left = (x-offsetX)+'px';
+        clone.style.top = (y-offsetY)+'px';
+      };
+      moveClone(clientX, clientY);
+      chip.style.opacity='0.25';
+
+      const onMove = (e)=>{
+        const p = e.touches ? e.touches[0] : e;
+        moveClone(p.clientX, p.clientY);
+        document.querySelectorAll('.slot').forEach(s=>{
+          const r = s.getBoundingClientRect();
+          const inside = p.clientX>=r.left && p.clientX<=r.right && p.clientY>=r.top && p.clientY<=r.bottom;
+          s.classList.toggle('over', inside);
+        });
+      };
+      const onUp = (e)=>{
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onUp);
+        const p = e.changedTouches ? e.changedTouches[0] : e;
+        let placedSlot = null;
+        document.querySelectorAll('.slot').forEach(s=>{
+          const r = s.getBoundingClientRect();
+          const inside = p.clientX>=r.left && p.clientX<=r.right && p.clientY>=r.top && p.clientY<=r.bottom;
+          s.classList.remove('over');
+          if(inside) placedSlot = s;
+        });
+        clone.remove();
+        chip.style.opacity='';
+        if(placedSlot && !placedSlot.classList.contains('filled')){
+          Puzzle.placeChip(chip, placedSlot);
+        }
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+      document.addEventListener('touchmove', onMove, {passive:false});
+      document.addEventListener('touchend', onUp);
+    };
+    chip.addEventListener('mousedown', (e)=>{ e.preventDefault(); start(e.clientX, e.clientY); });
+    chip.addEventListener('touchstart', (e)=>{ start(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+  },
+  placeChip(chip, slot){
+    slot.textContent = chip.dataset.word;
+    slot.classList.add('filled');
+    chip.classList.add('placed');
+    const idx = Array.from(slot.parentNode.children).indexOf(slot);
+    this.order[idx] = chip.dataset.word;
+    slot.dataset.chipWord = chip.dataset.word;
+    if(this.order.every(w=>w!==null)){
+      this.checkOrder();
+    }
+  },
+  checkOrder(){
+    const correct = CONTENT.puzzleWords;
+    const isRight = this.order.every((w,i)=>w===correct[i]);
+    if(isRight){
+      document.getElementById('puzzle-continue-btn').style.display='inline-block';
+    } else {
+      const slotsBox = document.getElementById('puzzle-slots');
+      slotsBox.classList.remove('shake'); void slotsBox.offsetWidth; slotsBox.classList.add('shake');
+      setTimeout(()=>this.reset(), 700);
+    }
+  },
+  reset(){
+    this.buildFromWords(CONTENT.puzzleWords);
+  }
+};
+
+/* ---------- Chapter 4 ---------- */
+const Ch4 = {
+  idx:0,
+  correctCount:0,
+  render(){
+    this.idx = 0;
+    this.correctCount = 0;
+    this.updateMeter();
+    this.renderDots();
+    this.renderQ();
+  },
+  renderDots(){
+    const dots = document.getElementById('ch4-dots');
+    dots.innerHTML='';
+    CONTENT.ch4.forEach((_,i)=>{
+      const s = document.createElement('span');
+      if(i<=this.idx) s.classList.add('on');
+      dots.appendChild(s);
+    });
+  },
+  updateMeter(){
+    const pct = Math.round((this.correctCount / CONTENT.ch4.length) * 100);
+    const fill = document.getElementById('meter-fill');
+    const h = pct; // 0-100 maps directly to rect height within 0..100 viewBox
+    fill.setAttribute('y', 100-h);
+    fill.setAttribute('height', h);
+    document.getElementById('meter-label').textContent = 'نسبة القرب: '+pct+'%';
+  },
+  renderQ(){
+    const card = document.getElementById('ch4-card');
+    const item = CONTENT.ch4[this.idx];
+    card.innerHTML='';
+    const q = document.createElement('p');
+    q.className='q-text';
+    q.textContent = item.q;
+    card.appendChild(q);
+    const opts = document.createElement('div');
+    opts.className='options';
+    item.options.forEach(optText=>{
+      const b = document.createElement('button');
+      b.className='option-btn';
+      b.textContent = optText;
+      b.onclick = ()=>this.choose(b, opts, item, optText);
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    const nextBtn = document.createElement('button');
+    nextBtn.className='btn small';
+    nextBtn.style.marginTop='16px';
+    nextBtn.style.display='none';
+    nextBtn.id='ch4-next';
+    nextBtn.textContent = (this.idx < CONTENT.ch4.length-1) ? 'التالي' : 'شوفي النتيجة ❤️';
+    nextBtn.onclick = ()=>this.advance();
+    card.appendChild(nextBtn);
+  },
+  choose(btn, opts, item, optText){
+    Array.from(opts.children).forEach(o=>{o.disabled=true;});
+    btn.classList.add('chosen');
+    if(optText === item.correct){
+      this.correctCount++;
+      this.updateMeter();
+    }
+    setTimeout(()=>{
+      document.getElementById('ch4-next').style.display='inline-block';
+    }, 200);
+  },
+  advance(){
+    if(this.idx < CONTENT.ch4.length-1){
+      this.idx++;
+      this.renderDots();
+      this.renderQ();
+    } else {
+      App.go('screen-ch5');
+    }
+  }
+};
+
+/* ---------- Chapter 5: لو كنت أنا؟ ---------- */
+const Ch5 = {
+  idx:0,
+  render(){
+    this.idx = 0;
+    this.renderDots();
+    this.renderQ();
+  },
+  renderDots(){
+    const dots = document.getElementById('ch5-dots');
+    dots.innerHTML='';
+    CONTENT.ch5.forEach((_,i)=>{
+      const s = document.createElement('span');
+      if(i<=this.idx) s.classList.add('on');
+      dots.appendChild(s);
+    });
+  },
+  renderQ(){
+    const card = document.getElementById('ch5-card');
+    const item = CONTENT.ch5[this.idx];
+    card.innerHTML='';
+    const q = document.createElement('p');
+    q.className='q-text';
+    q.textContent = item.q;
+    card.appendChild(q);
+    const opts = document.createElement('div');
+    opts.className='options';
+    item.options.forEach(optText=>{
+      const b = document.createElement('button');
+      b.className='option-btn';
+      b.textContent = optText;
+      b.onclick = ()=>this.choose(b, opts, item, optText);
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+
+    const guessNote = document.createElement('div');
+    guessNote.id='ch5-guess-note';
+    guessNote.style.cssText='margin-top:12px; font-size:14px; color:var(--gold); opacity:0; transition:opacity .4s ease;';
+    card.appendChild(guessNote);
+
+    const reveal = document.createElement('div');
+    reveal.className='reveal';
+    reveal.id='ch5-reveal';
+    reveal.textContent = item.reveal;
+    card.appendChild(reveal);
+
+    const nextBtn = document.createElement('button');
+    nextBtn.className='btn small';
+    nextBtn.style.marginTop='16px';
+    nextBtn.style.display='none';
+    nextBtn.id='ch5-next';
+    nextBtn.textContent = (this.idx < CONTENT.ch5.length-1) ? 'التالي' : 'كملي للنهاية ❤️';
+    nextBtn.onclick = ()=>this.advance();
+    card.appendChild(nextBtn);
+  },
+  choose(btn, opts, item, optText){
+    Array.from(opts.children).forEach(o=>{o.disabled=true;});
+    btn.classList.add('chosen');
+    const note = document.getElementById('ch5-guess-note');
+    if(item.correctGuess){
+      note.textContent = (optText === item.correctGuess)
+        ? '👀 قربتي أوي من الحقيقة...'
+        : '👀 قريبة، بس الحقيقة مختلفة شوية...';
+      note.style.opacity = '1';
+    }
+    setTimeout(()=>{
+      document.getElementById('ch5-reveal').classList.add('show');
+      document.getElementById('ch5-next').style.display='inline-block';
+    }, 300);
+  },
+  advance(){
+    if(this.idx < CONTENT.ch5.length-1){
+      this.idx++;
+      this.renderDots();
+      this.renderQ();
+    } else {
+      App.go('screen-ending');
+    }
+  }
+};
+
+/* ---------- Ending ---------- */
+const Ending = {
+  start(){
+    document.getElementById('final-msg').classList.remove('show');
+    document.getElementById('open-final-btn').style.display='inline-block';
+    setTimeout(()=>document.getElementById('end-line1').classList.add('show'), 300);
+    setTimeout(()=>document.getElementById('end-line2').classList.add('show'), 1400);
+  },
+  openFinal(){
+    const box = document.getElementById('final-msg');
+    box.textContent = CONTENT.finalMessage;
+    box.classList.add('show');
+    document.getElementById('open-final-btn').style.display='none';
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+};
+</script>
+</body>
+</html>
