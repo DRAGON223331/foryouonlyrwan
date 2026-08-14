@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>غيرة عليكي</title>
+<title>بهواكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    ✏️  دليل التعديل السريع — دوّري على "EDIT:" في الـ JS تحت
-   عشان تغيّري نصوص القصة، الأسئلة، اللغز، والرسالة الأخيرة
+   ملحوظة: الصوت لازم يفضل ملف bahwaki.mp3 جنب الملف ده
+   في نفس الفولدر عشان يشتغل.
    ========================================================= */
 
 :root{
-  --bg-deep:#170804;
-  --bg-mid:#2c0d07;
-  --bg-mid2:#47170c;
-  --ember:#ff5a36;
-  --ember-soft:#ffab7f;
+  --bg-deep:#0b0a1f;
+  --bg-mid:#161235;
+  --bg-mid2:#241c4a;
+  --violet:#9b8cf2;
+  --violet-soft:#d6cfff;
   --gold:#e8c27d;
-  --text:#fff3ec;
-  --text-muted:#d9a698;
+  --text:#f5f3ff;
+  --text-muted:#b7aede;
   --glass:rgba(255,255,255,0.05);
-  --glass-border:rgba(255,255,255,0.11);
+  --glass-border:rgba(255,255,255,0.12);
 }
 
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -30,9 +31,9 @@ html,body{margin:0;padding:0;height:100%;}
 body{
   font-family:'Tajawal',sans-serif;
   background:
-    radial-gradient(ellipse at 15% 8%, #5c2210 0%, transparent 55%),
-    radial-gradient(ellipse at 88% 88%, #4a1206 0%, transparent 55%),
-    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-mid2) 100%);
+    radial-gradient(ellipse at 20% 10%, #2c2260 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, #1b1440 0%, transparent 55%),
+    linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-mid2) 100%);
   color:var(--text);
   min-height:100vh;
   overflow-x:hidden;
@@ -41,748 +42,678 @@ body{
 body::before{
   content:'';
   position:fixed; inset:0; z-index:1; pointer-events:none;
-  background:radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(8,3,2,0.6) 100%);
+  background:radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(4,3,14,0.55) 100%);
 }
-
 h1,h2,h3,.display{font-family:'Aref Ruqaa', serif;}
 
-/* ---------- ambient embers ---------- */
-#ambient{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
-.spark{
-  position:absolute; bottom:-10px; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,171,127,0.95), rgba(255,90,54,0));
-  animation:float-up linear infinite;
-  opacity:0.75;
+/* ---------- stars ---------- */
+#stars{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.star{
+  position:absolute; border-radius:50%;
+  background:#fff;
+  animation:twinkle ease-in-out infinite;
 }
-@keyframes float-up{
-  0%{transform:translateY(0) translateX(0) scale(1); opacity:0;}
-  10%{opacity:0.85;}
-  90%{opacity:0.45;}
-  100%{transform:translateY(-110vh) translateX(16px) scale(0.5); opacity:0;}
+@keyframes twinkle{
+  0%,100%{opacity:0.15;}
+  50%{opacity:0.9;}
 }
 
-.wrap{position:relative; z-index:2; max-width:600px; margin:0 auto; padding:32px 22px 64px; min-height:100vh; display:flex; flex-direction:column;}
+.wrap{position:relative; z-index:2; max-width:600px; margin:0 auto; padding:32px 22px 90px; min-height:100vh; display:flex; flex-direction:column;}
+
+/* ---------- audio control ---------- */
+.audio-btn{
+  position:fixed; top:18px; left:18px; z-index:20;
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(22,18,53,0.75); border:1px solid var(--glass-border);
+  backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  transition:transform .2s ease;
+}
+.audio-btn:hover{transform:scale(1.06);}
+.audio-btn .vinyl{
+  width:30px; height:30px; border-radius:50%;
+  background:radial-gradient(circle at center, #111 0 18%, #333 19% 22%, #111 23% 100%);
+  position:relative;
+}
+.audio-btn .vinyl::after{
+  content:''; position:absolute; inset:0; margin:auto;
+  width:8px; height:8px; border-radius:50%; background:var(--gold);
+  top:0; bottom:0; left:0; right:0;
+}
+.audio-btn.playing .vinyl{animation:spin 3s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- letter counter badge ---------- */
+.letter-badge{
+  position:fixed; top:18px; right:18px; z-index:20;
+  padding:9px 16px; border-radius:999px;
+  background:rgba(22,18,53,0.75); border:1px solid var(--glass-border);
+  backdrop-filter:blur(8px);
+  font-size:13px; color:var(--gold); letter-spacing:0.5px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
 
 /* ---------- screens ---------- */
 .screen{
-  display:none;
-  flex:1;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
+  display:none; flex:1; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
   animation:screen-in 0.7s ease both;
 }
 .screen.active{display:flex;}
-@keyframes screen-in{
-  from{opacity:0; transform:translateY(16px);}
-  to{opacity:1; transform:translateY(0);}
-}
+@keyframes screen-in{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
 
-.eyebrow{
-  font-size:12px; letter-spacing:3px; color:var(--gold);
-  margin-bottom:12px; opacity:0.85; text-transform:uppercase;
-}
-.title{font-size:clamp(27px, 7vw, 37px); margin:0 0 8px; color:var(--ember-soft); text-shadow:0 0 30px rgba(255,90,54,0.4); position:relative; padding-bottom:16px; line-height:1.35;}
-.title::before{
-  content:'◆';
-  display:block; font-size:11px; color:var(--gold); opacity:0.7; margin-bottom:10px;
-}
-.title::after{
-  content:'';
-  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
-  width:70px; height:1px;
-  background:linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.subtitle{color:var(--text-muted); font-size:clamp(14px, 3.6vw, 16px); margin-bottom:28px; line-height:2;}
+.eyebrow{font-size:12px; letter-spacing:3px; color:var(--gold); margin-bottom:12px; opacity:0.85; text-transform:uppercase;}
+.title{font-size:clamp(28px, 7vw, 40px); margin:0 0 8px; color:var(--violet-soft); text-shadow:0 0 30px rgba(155,140,242,0.45); position:relative; padding-bottom:16px; line-height:1.35;}
+.title::before{content:'✦'; display:block; font-size:12px; color:var(--gold); opacity:0.75; margin-bottom:10px;}
+.title::after{content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:70px; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+.subtitle{color:var(--text-muted); font-size:clamp(14px, 3.6vw, 16px); margin-bottom:26px; line-height:2;}
 
-/* buttons */
 .btn{
-  font-family:'Tajawal',sans-serif;
-  font-weight:700;
-  font-size:16px;
-  padding:15px 36px;
-  border-radius:999px;
-  border:1px solid rgba(255,171,127,0.35);
-  background:linear-gradient(135deg, rgba(255,90,54,0.32), rgba(232,194,125,0.16));
-  color:var(--text);
-  cursor:pointer;
-  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
-  backdrop-filter:blur(6px);
-  margin-top:8px;
-  position:relative;
-  overflow:hidden;
-  letter-spacing:0.3px;
+  font-family:'Tajawal',sans-serif; font-weight:700; font-size:16px;
+  padding:15px 36px; border-radius:999px;
+  border:1px solid rgba(214,207,255,0.35);
+  background:linear-gradient(135deg, rgba(155,140,242,0.32), rgba(232,194,125,0.16));
+  color:var(--text); cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+  backdrop-filter:blur(6px); margin-top:8px; position:relative; overflow:hidden; letter-spacing:0.3px;
 }
-.btn::before{
-  content:'';
-  position:absolute; inset:0;
-  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 45%, transparent 60%);
-  transform:translateX(-120%);
-  transition:transform .6s ease;
-}
+.btn::before{content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 45%, transparent 60%); transform:translateX(-120%); transition:transform .6s ease;}
 .btn:hover::before{transform:translateX(120%);}
-.btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,90,54,0.3);}
-.btn:active{transform:translateY(0px) scale(0.98);}
-.btn.ghost{background:transparent; border-color:var(--glass-border); color:var(--text-muted);}
+.btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(155,140,242,0.32);}
+.btn:active{transform:translateY(0) scale(0.98);}
 .btn.small{padding:10px 22px; font-size:14px;}
 .btn:disabled{opacity:0.35; cursor:not-allowed; transform:none; box-shadow:none;}
 
-/* flame-heart signature */
-.heart-mark{width:120px; height:120px; margin:0 auto 22px; position:relative;}
-.heart-mark::before{
-  content:'';
-  position:absolute; inset:-18px; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,90,54,0.32), transparent 70%);
-  animation:glow-pulse 2.2s ease-in-out infinite;
+/* vinyl hero mark */
+.vinyl-mark{width:130px; height:130px; margin:0 auto 22px; position:relative;}
+.vinyl-mark::before{content:''; position:absolute; inset:-16px; border-radius:50%; background:radial-gradient(circle, rgba(155,140,242,0.32), transparent 70%); animation:glow-pulse 2.4s ease-in-out infinite;}
+@keyframes glow-pulse{0%,100%{opacity:0.5; transform:scale(0.94);} 50%{opacity:1; transform:scale(1.06);}}
+.vinyl-mark .disc{
+  width:100%; height:100%; border-radius:50%; position:relative; z-index:1;
+  background:
+    repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0 2px, transparent 2px 6px),
+    radial-gradient(circle, #1a1633 0 20%, #0d0b1e 21% 100%);
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  animation:spin 6s linear infinite;
 }
-@keyframes glow-pulse{
-  0%,100%{opacity:0.5; transform:scale(0.94);}
-  50%{opacity:1; transform:scale(1.07);}
+.vinyl-mark .label{
+  position:absolute; inset:0; margin:auto; width:46%; height:46%; border-radius:50%;
+  background:radial-gradient(circle, var(--gold) 0%, #b98f4f 100%);
+  display:flex; align-items:center; justify-content:center; font-size:20px;
 }
-.heart-mark svg{width:100%; height:100%; filter:drop-shadow(0 0 20px rgba(255,90,54,0.6)); position:relative; z-index:1;}
-.heart-mark .pulse{animation:heartbeat 1.7s ease-in-out infinite;}
-@keyframes heartbeat{
-  0%,100%{transform:scale(1);}
-  15%{transform:scale(1.13);}
-  30%{transform:scale(0.97);}
-  45%{transform:scale(1.09);}
-}
-.flicker{animation:flicker 2.6s ease-in-out infinite;}
-@keyframes flicker{
-  0%,100%{opacity:0.85;}
-  25%{opacity:1;}
-  50%{opacity:0.7;}
-  75%{opacity:0.95;}
-}
+.vinyl-mark .label::after{content:''; width:8px; height:8px; border-radius:50%; background:#0d0b1e;}
 
-/* story lines chapter 1 */
-.story-line{
-  font-size:19px; line-height:2.15; color:var(--text);
-  opacity:0; transform:translateY(10px);
-  transition:opacity .6s ease, transform .6s ease;
-  max-width:520px; margin:0 auto 14px;
-}
-.story-line.show{opacity:1; transform:translateY(0);}
-.story-box{min-height:220px; display:flex; flex-direction:column; justify-content:center; margin-bottom:18px;}
-
-/* chapter card / question */
+/* card / question shell */
 .card{
-  background:var(--glass);
-  border:1px solid var(--glass-border);
-  border-radius:22px;
-  padding:28px 24px;
-  width:100%;
-  backdrop-filter:blur(10px);
-  margin-bottom:18px;
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:22px;
+  padding:28px 24px; width:100%; backdrop-filter:blur(10px); margin-bottom:16px; position:relative;
+  box-shadow:0 22px 55px rgba(4,3,14,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.card::before{content:''; position:absolute; top:0; left:16px; right:16px; height:1px; background:linear-gradient(90deg, transparent, rgba(155,140,242,0.5), var(--gold), rgba(155,140,242,0.5), transparent);}
+
+.top-label{font-size:12px; color:var(--text-muted); letter-spacing:2px; margin-bottom:4px;}
+.level-dots{display:flex; gap:8px; margin-bottom:20px;}
+.level-dots span{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.14); transition:all .3s ease;}
+.level-dots span.on{background:var(--violet); box-shadow:0 0 8px rgba(155,140,242,0.8); transform:scale(1.15);}
+
+/* ---------- reveal panel (unlocked sentence) ---------- */
+.reveal-panel{
+  margin-top:16px; padding:20px 18px; border-radius:16px;
+  background:linear-gradient(160deg, rgba(232,194,125,0.12), rgba(155,140,242,0.08));
+  border:1px dashed rgba(232,194,125,0.45);
+  font-size:16px; line-height:1.95; color:var(--gold);
+  opacity:0; transform:translateY(8px) scale(0.98); transition:all .5s ease;
   position:relative;
-  box-shadow:0 22px 55px rgba(10,3,2,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
 }
-.card::before{
-  content:'';
-  position:absolute; top:0; left:16px; right:16px; height:1px;
-  background:linear-gradient(90deg, transparent, rgba(255,90,54,0.5), var(--gold), rgba(255,90,54,0.5), transparent);
-}
-.q-text{font-size:19px; margin:0 0 20px; line-height:1.8; color:var(--ember-soft);}
-.options{display:flex; flex-direction:column; gap:10px;}
-.option-btn{
-  font-family:'Tajawal',sans-serif;
-  text-align:right;
-  font-size:15.5px;
-  padding:13px 16px;
-  border-radius:14px;
-  border:1px solid var(--glass-border);
-  background:rgba(255,255,255,0.04);
-  color:var(--text);
-  cursor:pointer;
-  transition:all .2s ease;
-}
-.option-btn:hover{background:rgba(255,90,54,0.16); border-color:var(--ember);}
-.option-btn.chosen{background:rgba(255,90,54,0.3); border-color:var(--ember);}
-.option-btn:disabled{cursor:default;}
+.reveal-panel::before{content:'♪'; position:absolute; top:-14px; right:18px; font-size:22px; color:var(--violet-soft); background:var(--bg-mid); padding:0 6px; border-radius:50%;}
+.reveal-panel.show{opacity:1; transform:translateY(0) scale(1);}
+.reveal-tag{font-size:11px; letter-spacing:2px; color:var(--violet-soft); margin-bottom:6px; opacity:0.8;}
 
-.reveal{
-  margin-top:16px; padding:16px; border-radius:14px;
-  background:rgba(232,194,125,0.1); border:1px dashed rgba(232,194,125,0.4);
-  font-size:15.5px; line-height:1.9; color:var(--gold);
-  opacity:0; transform:translateY(6px); transition:all .5s ease;
-}
-.reveal.show{opacity:1; transform:translateY(0);}
+/* ================= LEVEL 1: memory match ================= */
+.memory-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; width:100%; max-width:420px; margin:0 auto 16px; perspective:800px;}
+.mem-card{aspect-ratio:1/1; cursor:pointer; position:relative;}
+.mem-card-inner{width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.mem-card.flipped .mem-card-inner, .mem-card.matched .mem-card-inner{transform:rotateY(180deg);}
+.mem-face{position:absolute; inset:0; border-radius:14px; display:flex; align-items:center; justify-content:center; backface-visibility:hidden; -webkit-backface-visibility:hidden; font-size:24px; border:1px solid var(--glass-border);}
+.mem-back{background:linear-gradient(135deg, rgba(155,140,242,0.24), rgba(232,194,125,0.12)); color:var(--gold); font-size:18px;}
+.mem-front{background:rgba(255,255,255,0.06); transform:rotateY(180deg);}
+.mem-card.matched .mem-front{background:rgba(155,140,242,0.24); border-color:var(--violet); box-shadow:0 0 14px rgba(155,140,242,0.5);}
+.mem-card.matched{cursor:default;}
+.mem-card.shake .mem-card-inner{animation:mem-shake .4s ease;}
+@keyframes mem-shake{0%,100%{transform:rotateY(180deg) translateX(0);} 25%{transform:rotateY(180deg) translateX(-6px);} 75%{transform:rotateY(180deg) translateX(6px);}}
+.mem-counter{font-size:13px; color:var(--text-muted); margin-bottom:14px; letter-spacing:0.5px;}
 
-.progress-dots{display:flex; gap:6px; margin-bottom:18px;}
-.progress-dots span{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.16); transition:background .3s ease, box-shadow .3s ease;}
-.progress-dots span.on{background:var(--ember); box-shadow:0 0 8px rgba(255,90,54,0.7);}
-
-/* closeness meter (heart fill) */
-.meter-wrap{display:flex; flex-direction:column; align-items:center; margin:8px 0 4px;}
-.meter-heart{width:70px; height:70px; position:relative;}
-.meter-heart svg{width:100%; height:100%;}
-.meter-label{font-size:13px; color:var(--text-muted); margin-top:6px; letter-spacing:0.5px;}
-
-/* mini game: heart catch */
-.game-area{
-  position:relative; width:100%; height:340px;
-  border-radius:22px; border:1px solid var(--glass-border);
-  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
-  overflow:hidden; margin-bottom:16px;
+/* ================= LEVEL 2: emoji guess ================= */
+.emoji-clue{
+  font-size:52px; letter-spacing:6px; margin:6px 0 20px;
+  filter:drop-shadow(0 0 18px rgba(155,140,242,0.4));
 }
-.chase-heart{
-  position:absolute; width:46px; height:46px; cursor:pointer;
-  transition:top .35s cubic-bezier(.4,0,.2,1), left .35s cubic-bezier(.4,0,.2,1);
-  filter:drop-shadow(0 0 10px rgba(255,90,54,0.65));
-  user-select:none;
+.guess-form{display:flex; gap:8px; width:100%;}
+.guess-input{
+  flex:1; font-family:'Tajawal',sans-serif; font-size:16px; text-align:right;
+  padding:13px 16px; border-radius:14px; border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.05); color:var(--text); outline:none;
 }
+.guess-input:focus{border-color:var(--violet);}
+.guess-input.wrong{animation:mem-shake-flat .4s ease; border-color:#ff6b6b;}
+@keyframes mem-shake-flat{0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);}}
+.guess-submit{
+  padding:13px 20px; border-radius:14px; border:none; cursor:pointer;
+  background:linear-gradient(135deg, var(--violet), #7c6de0); color:#fff; font-weight:700; font-family:'Tajawal',sans-serif;
+}
+.guess-hint{font-size:13px; color:var(--text-muted); margin-top:12px; min-height:18px;}
+.guess-hint button{background:none; border:none; color:var(--gold); text-decoration:underline; cursor:pointer; font-family:'Tajawal',sans-serif; font-size:13px;}
+
+/* ================= LEVEL 3: catch heart ================= */
+.game-area{position:relative; width:100%; height:320px; border-radius:22px; border:1px solid var(--glass-border); background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), rgba(0,0,0,0.2)); overflow:hidden; margin-bottom:16px;}
+.chase-heart{position:absolute; width:44px; height:44px; cursor:pointer; transition:top .35s cubic-bezier(.4,0,.2,1), left .35s cubic-bezier(.4,0,.2,1); filter:drop-shadow(0 0 10px rgba(155,140,242,0.7)); user-select:none;}
 .chase-heart svg{width:100%; height:100%;}
 .catch-counter{display:flex; gap:8px; justify-content:center; margin-bottom:14px;}
-.catch-counter .pip{
-  width:14px; height:14px; border-radius:50%;
-  border:1.5px solid var(--ember); opacity:0.35;
-}
-.catch-counter .pip.filled{opacity:1; background:var(--ember); box-shadow:0 0 10px rgba(255,90,54,0.7);}
+.catch-counter .pip{width:14px; height:14px; border-radius:50%; border:1.5px solid var(--violet); opacity:0.35;}
+.catch-counter .pip.filled{opacity:1; background:var(--violet); box-shadow:0 0 10px rgba(155,140,242,0.7);}
 .pop{animation:pop .4s ease;}
 @keyframes pop{0%{transform:scale(1);} 40%{transform:scale(1.5);} 100%{transform:scale(1);}}
 
-/* ending */
-.ending-heart{width:150px; height:150px; margin:0 auto 26px; position:relative; filter:drop-shadow(0 0 24px rgba(255,90,54,0.55));}
-.ending-heart::before{
-  content:'';
-  position:absolute; inset:-20px; border-radius:50%;
-  background:radial-gradient(circle, rgba(255,90,54,0.28), transparent 70%);
-  animation:glow-pulse 2.2s ease-in-out infinite;
-  z-index:-1;
+/* ================= LEVEL 4: arrange sentence ================= */
+.arrange-bank, .arrange-slot{display:flex; flex-wrap:wrap; gap:8px; width:100%; min-height:52px; padding:12px; border-radius:14px;}
+.arrange-bank{background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); margin-bottom:12px;}
+.arrange-slot{background:rgba(155,140,242,0.06); border:1.5px dashed rgba(155,140,242,0.4); margin-bottom:16px;}
+.word-chip{
+  font-family:'Tajawal',sans-serif; font-size:15px; padding:9px 14px; border-radius:10px;
+  background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); color:var(--text);
+  cursor:pointer; transition:all .18s ease;
 }
-.ending-text{font-size:17px; line-height:2.1; color:var(--text-muted); max-width:480px; margin-bottom:8px; opacity:0; transform:translateY(8px); transition:all .8s ease;}
-.ending-text.show{opacity:1; transform:translateY(0);}
+.word-chip:hover{background:rgba(155,140,242,0.2); border-color:var(--violet);}
+.word-chip.in-slot{background:rgba(232,194,125,0.18); border-color:var(--gold);}
+.arrange-actions{display:flex; gap:10px; justify-content:center;}
+
+/* ---------- ending ---------- */
+.ending-vinyl{width:150px; height:150px; margin:0 auto 20px; position:relative;}
+.final-sign{margin-top:20px; font-family:'Aref Ruqaa',serif; font-size:22px; color:var(--gold);}
+
 .final-msg{
-  background:linear-gradient(160deg, rgba(255,90,54,0.09), rgba(255,255,255,0.04));
-  border:1px solid rgba(255,90,54,0.35); border-radius:22px;
+  background:linear-gradient(160deg, rgba(155,140,242,0.1), rgba(255,255,255,0.04));
+  border:1px solid rgba(155,140,242,0.35); border-radius:22px;
   padding:30px 24px; font-size:17px; line-height:2.15; text-align:right;
-  max-width:520px; margin-top:18px; display:none;
+  max-width:520px; margin-top:14px;
   white-space:pre-line;
-  box-shadow:0 25px 60px rgba(10,3,2,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+  box-shadow:0 25px 60px rgba(4,3,14,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
   position:relative;
+  opacity:0; transform:translateY(10px); transition:all .8s ease;
 }
 .final-msg::before{
   content:'❝';
   position:absolute; top:-18px; right:24px;
-  font-size:34px; color:var(--gold); opacity:0.8;
+  font-size:34px; color:var(--gold); opacity:0.85;
   font-family:'Aref Ruqaa', serif;
   background:var(--bg-mid); padding:0 8px; border-radius:50%;
 }
-.final-msg.show{display:block; animation:screen-in .8s ease both;}
-
-.top-label{font-size:12px; color:var(--text-muted); letter-spacing:2px; margin-bottom:4px;}
+.final-msg.show{opacity:1; transform:translateY(0);}
 </style>
 </head>
 <body>
 
-<div id="ambient"></div>
+<div id="stars"></div>
+<div class="audio-btn" id="audio-btn" onclick="Audio1.toggle()"><div class="vinyl"></div></div>
+<div class="letter-badge" id="letter-badge">📜 0 / 8</div>
+
+<audio id="bg-audio" src="bahwaki.mp3" loop preload="auto"></audio>
 
 <div class="wrap">
 
-  <!-- ============ SCREEN 0: INTRO ============ -->
+  <!-- ============ INTRO ============ -->
   <section class="screen active" id="screen-intro">
-    <div class="heart-mark">
-      <svg viewBox="0 0 100 100" class="pulse flicker">
-        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
-          fill="none" stroke="#ff5a36" stroke-width="1.4" opacity="0.9"/>
-        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
-          fill="url(#g1)" opacity="0.4"/>
-        <defs>
-          <radialGradient id="g1" cx="50%" cy="35%" r="70%">
-            <stop offset="0%" stop-color="#ffab7f"/>
-            <stop offset="100%" stop-color="#ff5a36" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-      </svg>
+    <div class="vinyl-mark">
+      <div class="disc"><div class="label"></div></div>
     </div>
-    <div class="eyebrow">اعتراف تاني</div>
-    <h1 class="title">في حاجة جوايا... اسمها غيرة عليكي</h1>
-    <p class="subtitle">مش شك، ولا خوف... ده حب زيادة عن اللزوم 🔥</p>
-    <button class="btn" onclick="App.go('screen-ch1')">افتحي</button>
+    <div class="eyebrow">لعبة تانية خالص</div>
+    <h1 class="title">بهواكي</h1>
+    <p class="subtitle">٤ ليفلات، كل واحد لعبة مختلفة... وكل ما تكسبي، جملة من رسالة حب بتتجمعلك 🎶</p>
+    <button class="btn" onclick="Audio1.start(); App.go('screen-level1')">يلا نلعب</button>
   </section>
 
-  <!-- ============ CHAPTER 1: البداية ============ -->
-  <section class="screen" id="screen-ch1">
-    <div class="top-label">الفصل الأول</div>
-    <h2 class="title" style="font-size:26px;">من امتى بقيت خايف عليكي؟</h2>
-    <div class="story-box" id="story-box"></div>
-    <button class="btn" id="story-next-btn" onclick="Story.next()">التالي</button>
+  <!-- ============ LEVEL 1: matching cards ============ -->
+  <section class="screen" id="screen-level1">
+    <div class="top-label">ليفل ١</div>
+    <div class="level-dots" id="level-dots-1"><span class="on"></span><span></span><span></span><span></span></div>
+    <h2 class="title" style="font-size:24px;">البطاقات المتشابهة 🎴</h2>
+    <p class="subtitle">اقلبي كل الكروت ولاقي الأزواج</p>
+    <div class="mem-counter" id="mem-counter">لقيتي 0 من 6 أزواج</div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="reveal-panel" id="l1-reveal"></div>
+    <button class="btn" id="l1-continue-btn" style="display:none" onclick="App.go('screen-level2')">كملي لليفل الجاي ✨</button>
   </section>
 
-  <!-- ============ MINI GAME: احمي القلب ============ -->
-  <section class="screen" id="screen-game-heart">
-    <div class="top-label">قبل ما نكمل...</div>
-    <h2 class="title" style="font-size:24px;">محدش هياخد القلب ده غيرك ❤️‍🔥</h2>
-    <p class="subtitle">امسكيه ٣ مرات قبل ما يهرب عشان تفتحي اللي بعده</p>
-    <div class="catch-counter" id="catch-counter">
-      <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+  <!-- ============ LEVEL 2: emoji guess ============ -->
+  <section class="screen" id="screen-level2">
+    <div class="top-label">ليفل ٢</div>
+    <div class="level-dots" id="level-dots-2"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    <h2 class="title" style="font-size:24px;">خمّني الكلمة 💭</h2>
+    <p class="subtitle" id="l2-progress">جولة 1 من 4</p>
+    <div class="card">
+      <div class="emoji-clue" id="l2-emoji"></div>
+      <div class="guess-form">
+        <input type="text" class="guess-input" id="l2-input" placeholder="اكتبي تخمينك هنا..." autocomplete="off">
+        <button class="guess-submit" onclick="Level2.check()">تحقق</button>
+      </div>
+      <div class="guess-hint" id="l2-hint"></div>
     </div>
+    <div class="reveal-panel" id="l2-reveal"></div>
+    <button class="btn" id="l2-continue-btn" style="display:none" onclick="Level2.advance()">التالي</button>
+  </section>
+
+  <!-- ============ LEVEL 3: catch heart ============ -->
+  <section class="screen" id="screen-level3">
+    <div class="top-label">ليفل ٣</div>
+    <div class="level-dots" id="level-dots-3"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+    <h2 class="title" style="font-size:24px;">الحقي القلب ❤️</h2>
+    <p class="subtitle">امسكيه ٣ مرات قبل ما يهرب منك</p>
+    <div class="catch-counter" id="catch-counter"><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
     <div class="game-area" id="game-area">
       <div class="chase-heart" id="chase-heart">
-        <svg viewBox="0 0 100 100">
-          <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z" fill="#ff5a36"/>
-        </svg>
+        <svg viewBox="0 0 100 100"><path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z" fill="#9b8cf2"/></svg>
       </div>
     </div>
-    <button class="btn" id="heart-continue-btn" style="display:none" onclick="App.go('screen-ch2')">فتحتي الفصل الجاي ✨</button>
+    <div class="reveal-panel" id="l3-reveal"></div>
+    <button class="btn" id="l3-continue-btn" style="display:none" onclick="App.go('screen-level4')">كملي لليفل الأخير ✨</button>
   </section>
 
-  <!-- ============ CHAPTER 2: إيه اللي بيولّع الغيرة ============ -->
-  <section class="screen" id="screen-ch2">
-    <div class="top-label">الفصل الثاني</div>
-    <h2 class="title" style="font-size:26px;">إيه اللي بيولّع الغيرة جوايا 🔥</h2>
-    <div class="progress-dots" id="ch2-dots"></div>
-    <div class="card" id="ch2-card"></div>
-  </section>
-
-  <!-- ============ CHAPTER 3: مواقف ============ -->
-  <section class="screen" id="screen-ch3">
-    <div class="top-label">الفصل الثالث</div>
-    <h2 class="title" style="font-size:26px;">لو حسيت بغيرة... هعمل إيه؟</h2>
-    <div class="progress-dots" id="ch3-dots"></div>
-    <div class="card" id="ch3-card"></div>
-  </section>
-
-  <!-- ============ CHAPTER 4: اختبار الغيرة ============ -->
-  <section class="screen" id="screen-ch4">
-    <div class="top-label">الفصل الرابع</div>
-    <h2 class="title" style="font-size:26px;">اختبار الغيرة 🫀</h2>
-    <div class="meter-wrap">
-      <div class="meter-heart">
-        <svg viewBox="0 0 100 100">
-          <defs>
-            <clipPath id="heartClip">
-              <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"/>
-            </clipPath>
-          </defs>
-          <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-          <rect id="meter-fill" x="0" y="100" width="100" height="0" fill="#ff5a36" clip-path="url(#heartClip)"/>
-        </svg>
-      </div>
-      <div class="meter-label" id="meter-label">نسبة الفهم: 0%</div>
+  <!-- ============ LEVEL 4: arrange sentence ============ -->
+  <section class="screen" id="screen-level4">
+    <div class="top-label">ليفل ٤ - الأخير</div>
+    <div class="level-dots" id="level-dots-4"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <h2 class="title" style="font-size:24px;">رتّبي الجملة ✍️</h2>
+    <p class="subtitle" id="l4-progress">جولة 1 من 2</p>
+    <div class="arrange-slot" id="l4-slot" dir="rtl"></div>
+    <div class="arrange-bank" id="l4-bank" dir="rtl"></div>
+    <div class="arrange-actions">
+      <button class="btn small" onclick="Level4.reset()">امسحي</button>
+      <button class="btn small" onclick="Level4.check()">تحقق</button>
     </div>
-    <div class="progress-dots" id="ch4-dots"></div>
-    <div class="card" id="ch4-card"></div>
+    <div class="reveal-panel" id="l4-reveal"></div>
+    <button class="btn" id="l4-continue-btn" style="display:none" onclick="Level4.advance()">التالي</button>
   </section>
 
   <!-- ============ ENDING ============ -->
   <section class="screen" id="screen-ending">
-    <div class="ending-heart">
-      <svg viewBox="0 0 100 100" class="pulse">
-        <path d="M50 88 C20 65 5 45 5 27 C5 10 20 2 33 8 C42 12 48 20 50 26 C52 20 58 12 67 8 C80 2 95 10 95 27 C95 45 80 65 50 88 Z"
-          fill="none" stroke="#ff5a36" stroke-width="1.2" opacity="0.9"/>
-      </svg>
+    <div class="ending-vinyl">
+      <div class="vinyl-mark"><div class="disc"><div class="label"></div></div></div>
     </div>
-    <p class="ending-text" id="end-line1">مفيش وصف مظبوط للي جوايا...</p>
-    <p class="ending-text" id="end-line2">بس دي محاولة إني أقولك إياه بطريقة تانية غير الكلام العادي. ❤️‍🔥</p>
-    <button class="btn" id="open-final-btn" onclick="Ending.openFinal()">افتحي آخر حاجة</button>
+    <div class="eyebrow">خلصتي اللعبة</div>
+    <h2 class="title" style="font-size:28px;">رسالتي ليكي كاملة يا روان</h2>
+    <p class="subtitle">دي مش أجزاء... دي الرسالة كاملة زي ما هي في قلبي</p>
     <div class="final-msg" id="final-msg"></div>
+    <div class="final-sign">بهواكي، وهفضل بهواكي. ❤️</div>
   </section>
 
 </div>
 
 <script>
 /* =========================================================
-   ✏️ EDIT ZONE — كل المحتوى الشخصي هنا، غيّريه براحتك
+   ✏️ EDIT ZONE — كل المحتوى هنا
    ========================================================= */
 const CONTENT = {
   name: "روان",
 
-  // ---- Chapter 1: قصة إزاي بدأت الغيرة (كل جملة تظهر لوحدها) ----
-  storyLines: [
-    "مفيش حد بيغير على حاجة عادية...",
-    "الناس بتغير بس على اللي غالي عندها أوي.",
-    "وأنا لما لقيت قلبي بيتوتر لمجرد إني حاسس إني ممكن أخسرك، فهمت حاجة مهمة.",
-    "إني إنتي مش أي حد، إنتي حاجة تخصني، وحاسس إني لازم أحميها.",
-    "ودي مش شك فيكي... دي غيرة راجل حاسس إنه محظوظ ومش عايز حظه ده يفوته."
+  // الرسالة الطويلة مقسّمة لـ 8 جمل، بترتيبها الصح للعرض النهائي
+  letter: [
+    "من ساعة ما بقيتي في حياتي، حسيت إن حاجة جوايا اتغيرت.",
+    "بحبك مش بس بالكلام، بحبك بكل التفاصيل الصغيرة اللي بتعمليها.",
+    "إنتي قمري في نص الضلمة، ولا يوم حسيت إني تايه وإنتي موجودة.",
+    "قلبي بقى عندك، وده حقيقي، مش كلام بيتقال وخلاص.",
+    "وكل يوم بهواكي أكتر من اليوم اللي قبله، بجد.",
+    "خايف عليكي، وحاسس إني عايز أحميكي من كل حاجة ممكن توجعك.",
+    "إنتي مش حلم أنا مبسوط إني عايشه، إنتي حقيقة جميلة قدام عنيا.",
+    "يا روان، بهواكي، وهفضل بهواكي لحد ما العمر يخلص."
   ],
 
-  // ---- Chapter 2: إيه اللي بيولّع الغيرة ----
-  ch2: [
-    {
-      q: "إيه اللي بيولّع الغيرة جوايا أكتر حاجة؟",
-      options: ["حد يتكلم معاكي بطريقة غريبة", "لما ماتردیش عليا بسرعة", "لما حد يحاول ياخد وقتك مني"],
-      reveal: "مش حاجة واحدة بس... أي حاجة تحسسني إني ممكن أخسرك بتشتغل جوايا على طول."
-    },
-    {
-      q: "إيه اللي بيهدي غيرتي تاني؟",
-      options: ["لما تقوليلي إنتي مكاني", "لما تفتكريني في أي حاجة", "مجرد إنك موجودة"],
-      reveal: "بصراحة؟ مجرد وجودك حواليا بيهدي كل قلق جوايا، من غير ما تعملي حاجة."
-    },
-    {
-      q: "إيه اللي بيخليني أكون في قمة القلق عليكي؟",
-      options: ["إنك تتعبي وأنا مش جنبك", "إنك تمشي لوحدك بالليل", "إنك تنسيني وسط زحمة حياتك"],
-      reveal: "أكتر حاجة بتقلقني إنك تتعبي وأنا مش قادر أكون جنبك في اللحظة دي بالظبط."
-    }
+  // ---- Level 1: بطاقات متشابهة ----
+  level1Symbols: ['🎵','💜','🌙','⭐','🎤','💫'],
+  level1RevealsIndex: 0, // الجملة اللي بتتفتح بعد الليفل ده
+
+  // ---- Level 2: خمّني الكلمة من الإيموجي ----
+  level2: [
+    { emoji: "I💓U", answers: ["بحبك","باحبك","احبك","بحبكي"], letterIndex: 1 },
+    { emoji: "😍🌙", answers: ["قمري","قمر","ياقمري"], letterIndex: 2 },
+    { emoji: "🔥🫀", answers: ["قلبي"], letterIndex: 3 },
+    { emoji: "🎶💜", answers: ["بهواكي","بهواكى"], letterIndex: 4 }
   ],
 
-  // ---- Chapter 3: مواقف وردود فعل صحية ----
-  ch3: [
-    {
-      q: "لو حد قرّب منك بطريقة مش مريحالي، هعمل إيه؟",
-      options: ["أثق فيكي وأسيبك تتصرفي", "أقولك حاسس بإيه من غير ما أفرض رأيي", "أوريكي غيرتي على طول"],
-      reveal: "المفروض إني أثق فيكي دايما، وأقولك اللي حاسس بيه بهدوء... مش إني أحاول أتحكم فيكي."
-    },
-    {
-      q: "لو خفت عليكي من غير سبب واضح، هعمل إيه؟",
-      options: ["أهدى وأفتكر إنك واثقة فيا وأنا واثق فيكي", "أطمن عليكي برسالة بسيطة", "أخليه جوايا وأقلق لوحدي"],
-      reveal: "أحسن حاجة إني أطمن من غير ما أضغط عليكي... وده اللي بحاول أتعلمه كل يوم."
-    }
-  ],
+  // ---- Level 3: الحقي القلب ----
+  level3RevealsIndex: 5,
 
-  // ---- Chapter 4: اختبار الغيرة (correct لازم يطابق واحد من options بالظبط) ----
-  ch4: [
-    {
-      q: "إيه اللي بيخليني أقلق عليكي أكتر من أي حاجة؟",
-      options: ["السفر لوحدها", "إنها تتعب وأنا مش جنبها", "إنها تنساه وسط الزحمة"],
-      correct: "إنها تتعب وأنا مش جنبها"
-    },
-    {
-      q: "لو غابت عنه يوم من غير سبب، هيحس بإيه؟",
-      options: ["قلق بسيط", "قلق كبير أوي", "هيفتكر إنها مشغولة بس"],
-      correct: "قلق كبير أوي"
-    },
-    {
-      q: "إيه اللي بيهدي غيرته على طول؟",
-      options: ["كلمة منها", "حضنها", "ثقتها فيه"],
-      correct: "ثقتها فيه"
-    }
-  ],
+  // ---- Level 4: رتّبي الجملة (بتاخد من letter اللي لسه ماتفتحش) ----
+  level4Indexes: [6, 7],
 
-  // ---- Ending: الرسالة الأخيرة ----
+  // ---- الرسالة الكاملة اللي هتظهر في الآخر كاملة مرة واحدة ----
   finalMessage: `يا روان...
 
-عايز أعترفلك بحاجة، وعايزك تسمعيها صح من غير ما تفهميها غلط.
+من ساعة ما بقيتي في حياتي، حسيت إن حاجة جوايا اتغيرت خالص.
 
-أنا غيور عليكي. مش غيرة شك ولا غيرة خوف إني مش واثق فيكي، لأ. أنا واثق فيكي أكتر ما إنتي متخيلة. غيرتي دي غيرة حد حاسس إنه ماسك حاجة غالية أوي، وخايف من الدنيا مش منك.
+بحبك مش بس بالكلام، بحبك بالتفاصيل الصغيرة اللي إنتي نفسك ساعات مش واخدة بالك بيها... بحبك في ضحكتك، في سكاتك، في كل حاجة بسيطة بتعمليها من غير ما تحسي إنها حاجة.
 
-لما بحس بقلق عليكي، مش عشان بشك، ده عشان بحبك بطريقة خلتني أحس بمسؤولية. حاسس إني عايز أحميكي من أي تعب، من أي حد يقلل من قيمتك، حتى من نفسك لو يوم زعلتي منها.
+إنتي قمري في نص الضلمة، ولا يوم حسيت إني تايه وإنتي موجودة. قلبي بقى عندك، وده مش كلام بيتقال وخلاص، ده حقيقة بعيشها كل يوم.
 
-مش هكدب عليكي وأقولك إني مبقاش بحس بأي قلق، لأ، بس تعلمت إني أهدى، وأثق فيكي، وأقولك اللي جوايا من غير ما أضغط عليكي. لأن أكتر حاجة عايزها إني أكون سبب راحتك، مش سبب توترك.
+كل يوم بهواكي أكتر من اليوم اللي قبله، وده حاجة نفسي تفهمي معناها صح: إني مش بس بحبك، أنا بهواكي، بطريقة مش عارف أوصفهالك غير إني حاسس بيها في كل خطوة بمشيها.
 
-إنتي مش ملكي، إنتي شريكتي، وده الفرق. أنا مش عايز أملكك، أنا عايز أكون جنبك، أحميكي وانا واقف جنبك مش فوقك.
+خايف عليكي، وحاسس إني عايز أحميكي من أي حاجة ممكن توجعك، مش عشان مش واثق فيكي، لكن عشان بحس إنك أغلى من إني أخسرك أو أشوفك تتعبي.
 
-يا أغلى حاجة عندي، يا روان، خايف عليكي لأني بحبك أوي، وهفضل غيور عليكي بطريقة بتخليكي حاسة إنك محمية، مش مسيطر عليها.
+إنتي مش حلم أنا مبسوط إني عايشه، إنتي حقيقة جميلة قدام عنيا كل يوم بصحى وألاقيها.
 
-بحبك، وهفضل أتعلم أحبك أحسن كل يوم. ❤️‍🔥`
+يا روان، بهواكي، وهفضل بهواكي لحد ما العمر يخلص. ❤️`
 };
 
 /* =========================================================
-   منطق اللعبة — مفيش داعي تعدّلي تحت هنا
+   منطق اللعبة
    ========================================================= */
+function normalizeAr(s){
+  return (s||'')
+    .replace(/[\u064B-\u0652]/g,'')
+    .replace(/[إأآا]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/[^ء-ي0-9]/g,'')
+    .trim();
+}
+
 const App = {
+  unlocked: new Set(),
   go(id){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo({top:0, behavior:'smooth'});
-    if(id==='screen-ch1') Story.start();
-    if(id==='screen-game-heart') HeartGame.start();
-    if(id==='screen-ch2') Ch2.render();
-    if(id==='screen-ch3') Ch3.render();
-    if(id==='screen-ch4') Ch4.render();
+    if(id==='screen-level1') Level1.init();
+    if(id==='screen-level2') Level2.init();
+    if(id==='screen-level3') Level3.init();
+    if(id==='screen-level4') Level4.init();
     if(id==='screen-ending') Ending.start();
+  },
+  unlock(idx){
+    this.unlocked.add(idx);
+    document.getElementById('letter-badge').textContent = '📜 '+this.unlocked.size+' / '+CONTENT.letter.length;
   }
 };
 
-/* ---------- ambient particles ---------- */
-(function ambient(){
-  const box = document.getElementById('ambient');
-  const n = 26;
-  for(let i=0;i<n;i++){
+/* ---------- ambient stars ---------- */
+(function stars(){
+  const box = document.getElementById('stars');
+  for(let i=0;i<50;i++){
     const s = document.createElement('div');
-    s.className='spark';
-    const size = 2 + Math.random()*3;
+    s.className='star';
+    const size = 1 + Math.random()*2;
     s.style.width = size+'px';
     s.style.height = size+'px';
     s.style.left = Math.random()*100+'vw';
-    s.style.animationDuration = (10+Math.random()*14)+'s';
-    s.style.animationDelay = (Math.random()*14)+'s';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDuration = (2+Math.random()*4)+'s';
+    s.style.animationDelay = (Math.random()*4)+'s';
     box.appendChild(s);
   }
 })();
 
-/* ---------- Chapter 1 story ---------- */
-const Story = {
-  idx:0,
+/* ---------- background audio ---------- */
+const Audio1 = {
+  el: null,
+  started:false,
   start(){
-    this.idx = 0;
-    const box = document.getElementById('story-box');
-    box.innerHTML='';
-    this.showNext(true);
+    this.el = document.getElementById('bg-audio');
+    this.el.volume = 0.75;
+    this.el.play().catch(()=>{});
+    this.started = true;
+    document.getElementById('audio-btn').classList.add('playing');
   },
-  showNext(first){
-    const box = document.getElementById('story-box');
-    if(this.idx >= CONTENT.storyLines.length){
-      document.getElementById('story-next-btn').textContent = 'كمّلي 🔥';
-      document.getElementById('story-next-btn').onclick = ()=>App.go('screen-game-heart');
-      return;
+  toggle(){
+    if(!this.el) this.el = document.getElementById('bg-audio');
+    if(!this.started){ this.start(); return; }
+    if(this.el.paused){
+      this.el.play().catch(()=>{});
+      document.getElementById('audio-btn').classList.add('playing');
+    } else {
+      this.el.pause();
+      document.getElementById('audio-btn').classList.remove('playing');
     }
-    const p = document.createElement('p');
-    p.className='story-line';
-    p.textContent = CONTENT.storyLines[this.idx];
-    box.appendChild(p);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('show')));
-    this.idx++;
-    if(this.idx >= CONTENT.storyLines.length){
-      document.getElementById('story-next-btn').textContent = 'كمّلي 🔥';
-    }
-  },
-  next(){
-    this.showNext(false);
   }
 };
 
-/* ---------- Mini game: heart catch ---------- */
-const HeartGame = {
-  caught:0,
-  moveTimer:null,
-  start(){
-    this.caught = 0;
+/* ---------- Level 1: memory match ---------- */
+const Level1 = {
+  flipped:[], matchedCount:0, lock:false,
+  init(){
+    this.flipped=[]; this.matchedCount=0; this.lock=false;
+    document.getElementById('l1-continue-btn').style.display='none';
+    document.getElementById('l1-reveal').classList.remove('show');
+    document.getElementById('mem-counter').textContent = 'لقيتي 0 من '+CONTENT.level1Symbols.length+' أزواج';
+    const grid = document.getElementById('memory-grid');
+    grid.innerHTML='';
+    const deck = [...CONTENT.level1Symbols, ...CONTENT.level1Symbols]
+      .map(s=>({s, sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.s);
+    deck.forEach(sym=>{
+      const card = document.createElement('div');
+      card.className='mem-card';
+      card.dataset.symbol = sym;
+      card.innerHTML = `<div class="mem-card-inner"><div class="mem-face mem-back">؟</div><div class="mem-face mem-front">${sym}</div></div>`;
+      card.addEventListener('click', ()=>this.flip(card));
+      grid.appendChild(card);
+    });
+  },
+  flip(card){
+    if(this.lock) return;
+    if(card.classList.contains('flipped')||card.classList.contains('matched')) return;
+    if(this.flipped.length>=2) return;
+    card.classList.add('flipped');
+    this.flipped.push(card);
+    if(this.flipped.length===2){
+      this.lock=true;
+      const [a,b]=this.flipped;
+      if(a.dataset.symbol===b.dataset.symbol){
+        setTimeout(()=>{
+          a.classList.add('matched'); b.classList.add('matched');
+          this.matchedCount++;
+          document.getElementById('mem-counter').textContent = 'لقيتي '+this.matchedCount+' من '+CONTENT.level1Symbols.length+' أزواج';
+          this.flipped=[]; this.lock=false;
+          if(this.matchedCount>=CONTENT.level1Symbols.length) this.complete();
+        }, 400);
+      } else {
+        a.classList.add('shake'); b.classList.add('shake');
+        setTimeout(()=>{ a.classList.remove('flipped','shake'); b.classList.remove('flipped','shake'); this.flipped=[]; this.lock=false; }, 800);
+      }
+    }
+  },
+  complete(){
+    const idx = CONTENT.level1RevealsIndex;
+    App.unlock(idx);
+    const panel = document.getElementById('l1-reveal');
+    panel.innerHTML = '<div class="reveal-tag">جملة اتفتحت</div>' + CONTENT.letter[idx];
+    panel.classList.add('show');
+    document.getElementById('l1-continue-btn').style.display='inline-block';
+  }
+};
+
+/* ---------- Level 2: emoji guess ---------- */
+const Level2 = {
+  idx:0, wrongTries:0,
+  init(){
+    this.idx=0;
+    this.renderRound();
+  },
+  renderRound(){
+    this.wrongTries=0;
+    const item = CONTENT.level2[this.idx];
+    document.getElementById('l2-progress').textContent = 'جولة '+(this.idx+1)+' من '+CONTENT.level2.length;
+    document.getElementById('l2-emoji').textContent = item.emoji;
+    const input = document.getElementById('l2-input');
+    input.value=''; input.classList.remove('wrong'); input.disabled=false;
+    document.getElementById('l2-hint').innerHTML='';
+    document.getElementById('l2-reveal').classList.remove('show');
+    document.getElementById('l2-continue-btn').style.display='none';
+    input.onkeydown = (e)=>{ if(e.key==='Enter') this.check(); };
+    input.focus();
+  },
+  check(){
+    const item = CONTENT.level2[this.idx];
+    const input = document.getElementById('l2-input');
+    const val = normalizeAr(input.value);
+    const correct = item.answers.some(a=>normalizeAr(a)===val);
+    if(correct){
+      input.disabled = true;
+      App.unlock(item.letterIndex);
+      const panel = document.getElementById('l2-reveal');
+      panel.innerHTML = '<div class="reveal-tag">جملة اتفتحت</div>' + CONTENT.letter[item.letterIndex];
+      panel.classList.add('show');
+      document.getElementById('l2-continue-btn').style.display='inline-block';
+    } else {
+      input.classList.remove('wrong'); void input.offsetWidth; input.classList.add('wrong');
+      this.wrongTries++;
+      const hint = document.getElementById('l2-hint');
+      if(this.wrongTries>=2){
+        hint.innerHTML = 'تلميح: أول حرف "'+item.answers[0][0]+'"';
+      } else {
+        hint.innerHTML = 'جربي تاني 🙈';
+      }
+    }
+  },
+  advance(){
+    if(this.idx < CONTENT.level2.length-1){
+      this.idx++;
+      this.renderRound();
+    } else {
+      App.go('screen-level3');
+    }
+  }
+};
+
+/* ---------- Level 3: catch heart ---------- */
+const Level3 = {
+  caught:0, moveTimer:null,
+  init(){
+    this.caught=0;
     document.querySelectorAll('#catch-counter .pip').forEach(p=>p.classList.remove('filled'));
-    document.getElementById('heart-continue-btn').style.display='none';
+    document.getElementById('l3-continue-btn').style.display='none';
+    document.getElementById('l3-reveal').classList.remove('show');
     const heart = document.getElementById('chase-heart');
+    heart.style.display='block';
     heart.onclick = (e)=>{ e.stopPropagation(); this.catchHeart(); };
     heart.ontouchstart = (e)=>{ e.preventDefault(); this.catchHeart(); };
     this.reposition();
     clearInterval(this.moveTimer);
     this.moveTimer = setInterval(()=>this.reposition(), 1400);
-    heart.onmouseenter = ()=>{ if(this.caught<3) this.reposition(); };
   },
   reposition(){
     const area = document.getElementById('game-area');
     const heart = document.getElementById('chase-heart');
-    const w = area.clientWidth - 46;
-    const h = area.clientHeight - 46;
-    const top = Math.max(6, Math.random()*h);
-    const left = Math.max(6, Math.random()*w);
-    heart.style.top = top+'px';
-    heart.style.left = left+'px';
+    const w = area.clientWidth - 44;
+    const h = area.clientHeight - 44;
+    heart.style.top = Math.max(6, Math.random()*h)+'px';
+    heart.style.left = Math.max(6, Math.random()*w)+'px';
   },
   catchHeart(){
     if(this.caught>=3) return;
     const heart = document.getElementById('chase-heart');
     heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
     this.caught++;
-    const pips = document.querySelectorAll('#catch-counter .pip');
-    pips[this.caught-1].classList.add('filled');
+    document.querySelectorAll('#catch-counter .pip')[this.caught-1].classList.add('filled');
     if(this.caught>=3){
       clearInterval(this.moveTimer);
       heart.style.display='none';
-      document.getElementById('heart-continue-btn').style.display='inline-block';
+      this.complete();
     } else {
       this.reposition();
     }
+  },
+  complete(){
+    const idx = CONTENT.level3RevealsIndex;
+    App.unlock(idx);
+    const panel = document.getElementById('l3-reveal');
+    panel.innerHTML = '<div class="reveal-tag">جملة اتفتحت</div>' + CONTENT.letter[idx];
+    panel.classList.add('show');
+    document.getElementById('l3-continue-btn').style.display='inline-block';
   }
 };
 
-/* ---------- Chapter 2 ---------- */
-const Ch2 = {
+/* ---------- Level 4: arrange sentence ---------- */
+const Level4 = {
   idx:0,
-  render(){
-    this.idx = 0;
-    this.renderDots();
-    this.renderQ();
+  init(){
+    this.idx=0;
+    this.renderRound();
   },
-  renderDots(){
-    const dots = document.getElementById('ch2-dots');
-    dots.innerHTML='';
-    CONTENT.ch2.forEach((_,i)=>{
-      const s = document.createElement('span');
-      if(i<=this.idx) s.classList.add('on');
-      dots.appendChild(s);
+  renderRound(){
+    document.getElementById('l4-progress').textContent = 'جولة '+(this.idx+1)+' من '+CONTENT.level4Indexes.length;
+    document.getElementById('l4-reveal').classList.remove('show');
+    document.getElementById('l4-continue-btn').style.display='none';
+    const letterIdx = CONTENT.level4Indexes[this.idx];
+    const sentence = CONTENT.letter[letterIdx];
+    this.words = sentence.replace(/\.$/,'').split(' ');
+    this.correctOrder = [...this.words];
+    const shuffled = [...this.words].map(w=>({w, sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.w);
+    this.bank = shuffled;
+    this.slot = [];
+    this.renderBank();
+    this.renderSlot();
+  },
+  renderBank(){
+    const bankEl = document.getElementById('l4-bank');
+    bankEl.innerHTML='';
+    this.bank.forEach((w,i)=>{
+      const chip = document.createElement('div');
+      chip.className='word-chip';
+      chip.textContent = w;
+      chip.onclick = ()=>this.moveToSlot(i);
+      bankEl.appendChild(chip);
     });
   },
-  renderQ(){
-    const card = document.getElementById('ch2-card');
-    const item = CONTENT.ch2[this.idx];
-    card.innerHTML = '';
-    const q = document.createElement('p');
-    q.className='q-text';
-    q.textContent = item.q;
-    card.appendChild(q);
-    const opts = document.createElement('div');
-    opts.className='options';
-    item.options.forEach(optText=>{
-      const b = document.createElement('button');
-      b.className='option-btn';
-      b.textContent = optText;
-      b.onclick = ()=>this.choose(b, opts, item);
-      opts.appendChild(b);
+  renderSlot(){
+    const slotEl = document.getElementById('l4-slot');
+    slotEl.innerHTML='';
+    if(this.slot.length===0){
+      slotEl.innerHTML = '<span style="color:var(--text-muted); font-size:14px;">اضغطي على الكلمات تحت بالترتيب الصح</span>';
+    }
+    this.slot.forEach((w,i)=>{
+      const chip = document.createElement('div');
+      chip.className='word-chip in-slot';
+      chip.textContent = w;
+      chip.onclick = ()=>this.moveToBank(i);
+      slotEl.appendChild(chip);
     });
-    card.appendChild(opts);
-    const reveal = document.createElement('div');
-    reveal.className='reveal';
-    reveal.id='ch2-reveal';
-    reveal.textContent = item.reveal;
-    card.appendChild(reveal);
-    const nextBtn = document.createElement('button');
-    nextBtn.className='btn small';
-    nextBtn.style.marginTop='16px';
-    nextBtn.style.display='none';
-    nextBtn.id='ch2-next';
-    nextBtn.textContent = (this.idx < CONTENT.ch2.length-1) ? 'التالي' : 'كملي للفصل التالت';
-    nextBtn.onclick = ()=>this.advance();
-    card.appendChild(nextBtn);
   },
-  choose(btn, opts, item){
-    Array.from(opts.children).forEach(o=>{o.disabled=true;});
-    btn.classList.add('chosen');
-    setTimeout(()=>{
-      document.getElementById('ch2-reveal').classList.add('show');
-      document.getElementById('ch2-next').style.display='inline-block';
-    }, 250);
+  moveToSlot(bankIdx){
+    const w = this.bank.splice(bankIdx,1)[0];
+    this.slot.push(w);
+    this.renderBank(); this.renderSlot();
   },
-  advance(){
-    if(this.idx < CONTENT.ch2.length-1){
-      this.idx++;
-      this.renderDots();
-      this.renderQ();
+  moveToBank(slotIdx){
+    const w = this.slot.splice(slotIdx,1)[0];
+    this.bank.push(w);
+    this.renderBank(); this.renderSlot();
+  },
+  reset(){
+    this.bank = [...this.bank, ...this.slot];
+    this.slot = [];
+    this.renderBank(); this.renderSlot();
+  },
+  check(){
+    const attempt = this.slot.join(' ');
+    const correct = this.correctOrder.join(' ');
+    const slotEl = document.getElementById('l4-slot');
+    if(attempt === correct){
+      const letterIdx = CONTENT.level4Indexes[this.idx];
+      App.unlock(letterIdx);
+      const panel = document.getElementById('l4-reveal');
+      panel.innerHTML = '<div class="reveal-tag">رتّبتيها صح 🎉</div>' + CONTENT.letter[letterIdx];
+      panel.classList.add('show');
+      document.getElementById('l4-continue-btn').style.display='inline-block';
     } else {
-      App.go('screen-ch3');
+      slotEl.classList.remove('shake'); void slotEl.offsetWidth;
+      slotEl.style.animation='mem-shake-flat .4s ease';
+      setTimeout(()=>{ slotEl.style.animation=''; }, 400);
     }
-  }
-};
-
-/* ---------- Chapter 3 ---------- */
-const Ch3 = {
-  idx:0,
-  render(){
-    this.idx = 0;
-    this.renderDots();
-    this.renderQ();
-  },
-  renderDots(){
-    const dots = document.getElementById('ch3-dots');
-    dots.innerHTML='';
-    CONTENT.ch3.forEach((_,i)=>{
-      const s = document.createElement('span');
-      if(i<=this.idx) s.classList.add('on');
-      dots.appendChild(s);
-    });
-  },
-  renderQ(){
-    const card = document.getElementById('ch3-card');
-    const item = CONTENT.ch3[this.idx];
-    card.innerHTML = '';
-    const q = document.createElement('p');
-    q.className='q-text';
-    q.textContent = item.q;
-    card.appendChild(q);
-    const opts = document.createElement('div');
-    opts.className='options';
-    item.options.forEach(optText=>{
-      const b = document.createElement('button');
-      b.className='option-btn';
-      b.textContent = optText;
-      b.onclick = ()=>this.choose(b, opts);
-      opts.appendChild(b);
-    });
-    card.appendChild(opts);
-    const reveal = document.createElement('div');
-    reveal.className='reveal';
-    reveal.id='ch3-reveal';
-    reveal.textContent = item.reveal;
-    card.appendChild(reveal);
-    const nextBtn = document.createElement('button');
-    nextBtn.className='btn small';
-    nextBtn.style.marginTop='16px';
-    nextBtn.style.display='none';
-    nextBtn.id='ch3-next';
-    nextBtn.textContent = (this.idx < CONTENT.ch3.length-1) ? 'التالي' : 'كملي';
-    nextBtn.onclick = ()=>this.advance();
-    card.appendChild(nextBtn);
-  },
-  choose(btn, opts){
-    Array.from(opts.children).forEach(o=>{o.disabled=true;});
-    btn.classList.add('chosen');
-    setTimeout(()=>{
-      document.getElementById('ch3-reveal').classList.add('show');
-      document.getElementById('ch3-next').style.display='inline-block';
-    }, 250);
   },
   advance(){
-    if(this.idx < CONTENT.ch3.length-1){
+    if(this.idx < CONTENT.level4Indexes.length-1){
       this.idx++;
-      this.renderDots();
-      this.renderQ();
-    } else {
-      App.go('screen-ch4');
-    }
-  }
-};
-
-/* ---------- Chapter 4 ---------- */
-const Ch4 = {
-  idx:0,
-  correctCount:0,
-  render(){
-    this.idx = 0;
-    this.correctCount = 0;
-    this.updateMeter();
-    this.renderDots();
-    this.renderQ();
-  },
-  renderDots(){
-    const dots = document.getElementById('ch4-dots');
-    dots.innerHTML='';
-    CONTENT.ch4.forEach((_,i)=>{
-      const s = document.createElement('span');
-      if(i<=this.idx) s.classList.add('on');
-      dots.appendChild(s);
-    });
-  },
-  updateMeter(){
-    const pct = Math.round((this.correctCount / CONTENT.ch4.length) * 100);
-    const fill = document.getElementById('meter-fill');
-    const h = pct;
-    fill.setAttribute('y', 100-h);
-    fill.setAttribute('height', h);
-    document.getElementById('meter-label').textContent = 'نسبة الفهم: '+pct+'%';
-  },
-  renderQ(){
-    const card = document.getElementById('ch4-card');
-    const item = CONTENT.ch4[this.idx];
-    card.innerHTML='';
-    const q = document.createElement('p');
-    q.className='q-text';
-    q.textContent = item.q;
-    card.appendChild(q);
-    const opts = document.createElement('div');
-    opts.className='options';
-    item.options.forEach(optText=>{
-      const b = document.createElement('button');
-      b.className='option-btn';
-      b.textContent = optText;
-      b.onclick = ()=>this.choose(b, opts, item, optText);
-      opts.appendChild(b);
-    });
-    card.appendChild(opts);
-    const nextBtn = document.createElement('button');
-    nextBtn.className='btn small';
-    nextBtn.style.marginTop='16px';
-    nextBtn.style.display='none';
-    nextBtn.id='ch4-next';
-    nextBtn.textContent = (this.idx < CONTENT.ch4.length-1) ? 'التالي' : 'شوفي النتيجة ❤️‍🔥';
-    nextBtn.onclick = ()=>this.advance();
-    card.appendChild(nextBtn);
-  },
-  choose(btn, opts, item, optText){
-    Array.from(opts.children).forEach(o=>{o.disabled=true;});
-    btn.classList.add('chosen');
-    if(optText === item.correct){
-      this.correctCount++;
-      this.updateMeter();
-    }
-    setTimeout(()=>{
-      document.getElementById('ch4-next').style.display='inline-block';
-    }, 200);
-  },
-  advance(){
-    if(this.idx < CONTENT.ch4.length-1){
-      this.idx++;
-      this.renderDots();
-      this.renderQ();
+      this.renderRound();
     } else {
       App.go('screen-ending');
     }
@@ -792,17 +723,9 @@ const Ch4 = {
 /* ---------- Ending ---------- */
 const Ending = {
   start(){
-    document.getElementById('final-msg').classList.remove('show');
-    document.getElementById('open-final-btn').style.display='inline-block';
-    setTimeout(()=>document.getElementById('end-line1').classList.add('show'), 300);
-    setTimeout(()=>document.getElementById('end-line2').classList.add('show'), 1400);
-  },
-  openFinal(){
     const box = document.getElementById('final-msg');
     box.textContent = CONTENT.finalMessage;
-    box.classList.add('show');
-    document.getElementById('open-final-btn').style.display='none';
-    box.scrollIntoView({behavior:'smooth', block:'center'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('show')));
   }
 };
 </script>
